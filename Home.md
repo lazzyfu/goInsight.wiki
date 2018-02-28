@@ -28,3 +28,10 @@ AuditSQL是基于Inception开发的一款web审核平台，开发框架为Django
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/img/2018/houtai_user_l.png)
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/img/2018/houtai_contact_l.png)
+
+### 前台截图
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/img/2018/qiantai_main_l.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/img/2018/qiantai_xians.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/img/2018/xians_gongdan.png)
