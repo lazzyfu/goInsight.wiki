@@ -22,5 +22,5 @@ AuditSQL是基于Inception开发的一款web审核平台，开发框架为Django
 * celery配置管理
 * 支持表结构变更检测、通知
 
-### 线上SQL审核提交
+### 线上SQL审核提交流程
 ![gif动图](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/2018-03-15%2009_31_03.gif)
