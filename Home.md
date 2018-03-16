@@ -22,3 +22,22 @@ inception配置文件：/etc/inception.cnf
     - DBA：具有线上工单的执行回复权限
     - Developer：开发
 - 联系人：用于线上审核时，可抄送的人员信息
+
+## 账号配置：
+
+以用户账户配置举例，如图：
+
+![用户账户列表](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-1.png)
+
+![用户账户详情](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-2.png)
+
+## 配置表结构变更E-Mail通知
+
+只要监控库的表结构发生变动，就会触发E-Mail邮件通知
+
+如图：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-1.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-3.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-4.png)
