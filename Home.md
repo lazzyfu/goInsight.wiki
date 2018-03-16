@@ -5,5 +5,10 @@ inception配置文件：/etc/inception.cnf
 
 # 后台功能
 ## 添加审核的数据库账号
+登陆后台http://auditsql.example.com/admin --> 首页 --> Inception配置 -->  Inception数据库账号配置
+
+目标数据库账号权限设置：
+ - 线下数据库：至少需要super/create/alter/update/insert/delete/select/replication client/replication slave权限
+ - 线上数据库：需要select/insert/update/delete权限即可
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/incep_1.png)
