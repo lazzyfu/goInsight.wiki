@@ -12,3 +12,13 @@ inception配置文件：/etc/inception.cnf
  - 线上数据库：需要select/insert/update/delete权限即可
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/incep_1.png)
+
+## 权限控制
+- 项目分组：描述一个项目，如果一个用户想访问该项目内的记录、联系人、inception主机等，必须加入到对应的项目组
+- 用户账户：用户信息保存的地方
+- 用户角色，描述一个用户的当前角色，如：该用户的角色为：DBA
+  - 默认的角色
+    - Leader：具有线上工单的审批权限
+    - DBA：具有线上工单的执行回复权限
+    - Developer：开发
+- 联系人：用于线上审核时，可抄送的人员信息
