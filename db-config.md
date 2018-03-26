@@ -37,5 +37,8 @@ flush privileges;
 如图：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/db-list.png)
 
-调用：
+测试连接：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/db-test.png)
+
+使用：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/db-show.png)
