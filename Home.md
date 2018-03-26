@@ -146,7 +146,7 @@ cd /data/web/AuditSQL
 # 重新git pull
 git pull
 
-python manage.py migrate fake
+python manage.py migrate --fake
 
 python manage.py collectstatic
 
