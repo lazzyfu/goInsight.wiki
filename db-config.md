@@ -36,3 +36,6 @@ flush privileges;
 
 如图：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/db-list.png)
+
+调用：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/db-show.png)
