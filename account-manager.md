@@ -14,6 +14,9 @@
 
 ![用户账户列表](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-1.png)
 
+重置密码：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-reset.png)
+
 ![用户账户详情](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-2.png)
 
 ### 联系人配置
@@ -27,6 +30,6 @@
 
 如图：
 
-![用户账户列表](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/contact-list.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/contact-list.png)
 
-![用户账户详情](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/contact-add.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/contact-add.png)
