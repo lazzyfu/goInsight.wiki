@@ -1,43 +1,108 @@
-# Inception配置
-inception配置文件：/etc/inception.cnf
+部署升级
+===============
 
-可以根据自己的需求进行修改，完成后，重启inception服务即可
+### 部署（两种部署方式，任选一种即可）
+#### 方式一：源码部署文档（不推荐）
+_[手动部署 install.txt <点击查看>](https://github.com/lazzyfu/AuditSQL/blob/master/media/files/install.txt)_
 
-# 后台功能
-## 添加审核的数据库账号
-登陆后台http://auditsql.example.com/admin --> 首页 --> Inception配置 -->  Inception数据库账号配置
+#### 方式二：Docker部署（已封装成docker镜像，执行拉取，启动服务即可）
+首先需要安装docker服务，官网：https://www.docker.com/ 请下载对应平台的版本进行安装，了解
 
-目标数据库账号权限设置：
- - 线下数据库：至少需要super/create/alter/update/insert/delete/select/replication client/replication slave权限
- - 线上数据库：需要select/insert/update/delete权限即可
+step1：拉取docker镜像
+```bash
+docker pull lazzyfu/auditsql
+```
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/incep_1.png)
+step2：启动docker容器
+```bash
+docker images
+docker run -itd -p 80:8000 --name=auditsql 459ad0efb89d /bin/bash
+```
 
-## 权限控制
-- 项目分组：描述一个项目，如果一个用户想访问该项目内的记录、联系人、inception主机等，必须加入到对应的项目组
-- 用户账户：用户信息保存的地方
-- 用户角色，描述一个用户的当前角色，如：该用户的角色为：DBA
-  - 默认的角色
-    - Leader：具有线上工单的审批权限
-    - DBA：具有线上工单的执行回复权限
-    - Developer：开发
-- 联系人：用于线上审核时，可抄送的人员信息
+step3：进入docker容器
+```bash
+docker exec -it 2d91d72dd15f /bin/bash
+```
 
-## 账号配置：
+step4：修改域名
 
-以用户账户配置举例，如图：
+vim /etc/nginx/conf.d/nginx.conf
+```bash
+# 改成自己的域名
+# 需要做域名解析或者自己本地hosts文件绑定宿主机IP
+server_name auditsql.example.com;
+```
 
-![用户账户列表](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-1.png)
+step4：修改默认配置
 
-![用户账户详情](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/user-2.png)
+vim /data/web/AuditSQL/AuditSQL/settings.py
 
-## 配置表结构变更E-Mail通知
+修改下面部分
+```python
+#  如果不启用ldap登陆支持，必须注释下面
+AUTHENTICATION_BACKENDS = [
+    # 'django_auth_ldap.backend.LDAPBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
 
-只要监控库的表结构发生变动，就会触发E-Mail邮件通知
+# 邮箱账号
+## 修改成自己公司的邮箱账户
+## 该账户用于实时发送审核邮件
+## 不配置，则无法发送通知
+EMAIL_HOST = 'smtp.163.com'
+EMAIL_PORT = 25
+EMAIL_HOST_USER = 'lazzyfu'
+EMAIL_HOST_PASSWORD = '123.com'
+EMAIL_USE_TLS = False
+EMAIL_FROM = 'lazzyfu@163.com'
 
-如图：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-1.png)
+# LDAP配置
+## 若不使用LDAP进行认证，注释上面的'django_auth_ldap.backend.LDAPBackend'
+## ldap 服务器地址
+AUTH_LDAP_SERVER_URI = "ldap://XXX.NET"
+# AUTH_LDAP_START_TLS = True
+AUTH_LDAP_ALWAYS_UPDATE_USER = True
+## ldap绑定用户名，用户所在的绝对路径
+AUTH_LDAP_BIND_DN = "CN=lazzyfu,OU=xx,DC=xx,DC=xx"
+## ldap绑定用户名的密码
+AUTH_LDAP_BIND_PASSWORD = "123.com"
+## 搜索
+AUTH_LDAP_USER_SEARCH = LDAPSearch("OU=xx科技,OU=xxx集团,DC=XXX,DC=NET", ldap.SCOPE_SUBTREE, "(CN=%(user)s)")
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-3.png)
+# 下面字段必须存在
+## username：用户名
+## email：邮箱地址
+## displayname：对应的昵称或中文名
+## key：为数据库字段
+## value：为ldap对应字段
+AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'displayName'}
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/d-4.png)
+# 若需要调试ldap，不注释下面代码
+# logger = logging.getLogger('django_auth_ldap')
+# logger.addHandler(logging.StreamHandler())
+# logger.setLevel(logging.DEBUG)
+```
+
+step5：开启服务(请务必确保下面服务启动)
+
+```bash
+chown -R mysql:mysql /var/lib/mysql
+service mysql start
+service redis start
+uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+cd /data/web/AuditSQL
+nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
+service nginx start
+/etc/init.d/celeryd start
+nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
+```
+
+step6：访问
+
+如果没有域名解析，请在本机hosts文件中绑定域名，例如：宿主机IP为：10.72.63.127
+
+```bash
+10.72.63.127 auditsql.example.com
+```
+
+最后，浏览器访问：auditsql.example.com即可
