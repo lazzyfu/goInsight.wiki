@@ -1,3 +1,3 @@
 - [部署/升级](Home)
-- [Configuring ProxySQL](Configuring-ProxySQL)
-  - [Global Variables](Global-variables)
+- [后台](Configuring-ProxySQL)
+  - [审核模式](audit-modal)
