@@ -5,4 +5,4 @@
   - [权限控制](privileges-manager)
   - [配置数据库连接账号](db-config)
   - [配置备注](remark-config)
-- [表结构变更通知](schema-modify-notice)
+- [配置表结构变更通知](schema-modify-notice)
