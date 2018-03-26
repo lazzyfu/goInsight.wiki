@@ -3,3 +3,5 @@
 - [后台](backend-manager)
   - [账户管理](account-manager)
   - [权限控制](privileges-manager)
+  - [配置数据库连接账号](db-config)
+  - [配置备注](remark-config)
