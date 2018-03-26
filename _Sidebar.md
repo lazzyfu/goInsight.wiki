@@ -1,3 +1,4 @@
 - [部署/升级](Home)
-- [后台](Configuring-ProxySQL)
-  - [审核模式](audit-modal)
+- [审核模式](audit-modal)
+- [后台](backend-manager)
+  - [账户管理](account-manager)
