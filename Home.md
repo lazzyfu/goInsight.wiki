@@ -146,18 +146,9 @@ cd /data/web/AuditSQL
 # 重新git pull
 git pull
 
-python manage.py migrate --fake
+python manage.py migrate
 
 python manage.py collectstatic
 
-# 最后重启相关服务（先kill杀掉）
-uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
-
-cd /data/web/AuditSQL
-
-nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
-
-service nginx restart
-
-/etc/init.d/celeryd restart
+# 最后重启相关服务
 ```
