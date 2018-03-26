@@ -6,7 +6,12 @@
 _[手动部署 install.txt <点击查看>](https://github.com/lazzyfu/AuditSQL/blob/master/media/files/install.txt)_
 
 #### 方式二：Docker部署（已封装成docker镜像，执行拉取，启动服务即可）
-首先需要安装docker服务，官网：https://www.docker.com/ 请下载对应平台的版本进行安装，了解
+_首先需要安装docker服务，官网：https://www.docker.com/_
+
+_docker加速地址：https://registry.docker-cn.com_
+> docker pull registry.docker-cn.com/lazzyfu/auditsql
+
+> 您也可以使用适用于 Mac 的 Docker 和适用于 Windows 的 Docker 来进行设置
 
 step1：拉取docker镜像
 ```bash
