@@ -1,3 +1,3 @@
-- [部署安装](Install)
+- [部署安装](Home)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Global Variables](Global-variables)
