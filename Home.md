@@ -90,15 +90,40 @@ AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'di
 
 step5：开启服务(请务必确保下面服务启动)
 
+#启动mysql
 ```bash
 chown -R mysql:mysql /var/lib/mysql
 service mysql start
+```
+
+#启动redis
+```bash
 service redis start
+```
+
+#启动uwsgi服务
+```bash
 uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+```
+
+#启动asgi服务
+```bash
 cd /data/web/AuditSQL
 nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
+```
+
+#启动nginx服务
+```bash
 service nginx start
+```
+
+#启动celery服务
+```bash
 /etc/init.d/celeryd start
+```
+
+#启动inception服务
+```bash
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
