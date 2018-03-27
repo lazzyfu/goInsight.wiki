@@ -15,7 +15,7 @@ _docker加速地址：https://registry.docker-cn.com_
 
 step1：拉取docker镜像
 ```bash
-docker pull lazzyfu/auditsql
+docker pull registry.docker-cn.com/lazzyfu/auditsql
 ```
 
 step2：启动docker容器
