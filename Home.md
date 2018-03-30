@@ -143,11 +143,16 @@ step6：访问
 cd /data/web/AuditSQL
 
 # 如果存在冲突文件，请删除本地冲突文件
-# 重新git pull
+# 拉取更新的代码
 git pull
 
+# 安装可能需要的更新依赖包
+pip3.6 install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+
+# 创建表结构
 python manage.py migrate
 
+# 拷贝静态文件
 python manage.py collectstatic
 
 # 最后重启相关服务
