@@ -11,3 +11,5 @@
 * 当生成的文件大于20MB时，邮件自动推送附件到相关人员的邮箱，否则只推送提示，需登录下载文件
 
 如图：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/export-1.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/export-2.png)
