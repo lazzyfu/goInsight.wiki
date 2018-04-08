@@ -1,12 +1,21 @@
-## 线上SQL审核提交流程(点击查看GIF动图）
+## 线上工单
 
-![gif动图](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/2018-03-15%2009_31_03.gif)
+![gif动图](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/ol-audit.png)
 ![提交发送的邮件](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/mail-1.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/ol-records.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/ol-r-details.png)
 
-## 线上SQL审批流程(点击查看GIF动图）
 
-![审批流程](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/2.gif)
+## 线下工单
 
-## 线下SQL执行任务流程(点击查看GIF动态)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/of-audit.png)
 
-![线下SQL流程](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/of-op.gif)
+## 执行任务
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/pt-list.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/pt-l-details.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/ol-r-details.png)
+
+
+## 数据导出
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/data-export-audit.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/data-export-list.png)
