@@ -1,5 +1,5 @@
-- [部署/升级](Home)
-- [功能预览](preview)
+- [功能预览](Home)
+- [部署/升级](deploy)
 - [审核模式](audit-mode)
 - [后台](backend-manager)
   - [账户管理](account-manager)
