@@ -8,8 +8,6 @@
   - [配置备注](remark-config)
 - [数据导出xlsx](data-export)
 - [配置表结构变更通知](schema-modify-notice)
-- [线上审核截图](ol-start)
-- [线下审核截图](of-start)
 - [Inception配置](inception-config)
 - [其他配置](other-config)
   - [域名配置](domain-name)
