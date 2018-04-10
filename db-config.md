@@ -21,14 +21,14 @@ grant all privileges on *.* to 'test_user'@'10.%';
 flush privileges;
 ```
 
-- 测试环境：
+- 准生产环境：
 ```bash
 create user 'pre_user'@'10.%' identified by 'pre@123.com';
 grant all privileges on *.* to 'pre_user'@'10.%';
 flush privileges;
 ```
 
-- 测试环境：
+- 生产环境：
 ```bash
 create user 'pro_user'@'10.%' identified by 'pro@123.com';
 grant all privileges on *.* to 'pro_user'@'10.%';
