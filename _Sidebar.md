@@ -8,7 +8,7 @@
   - [配置备注](remark-config)
 - [数据导出xlsx](data-export)
 - [数据库管理](mysql-manager)
-  - [账号信息](mysql-user)
+  - [账号管理](mysql-user)
 - [配置表结构变更通知](schema-modify-notice)
 - [Inception配置](inception-config)
 - [其他配置](other-config)
