@@ -3,7 +3,10 @@
 
 该功能会自动读取 _后台_ --> _首页_ --> _系统配置_ --> _数据库连接账号_ 的信息。由于提供账号管理和授权功能，因此，需要该账户具有创建用户和with grant option权限。
 
+**这些需要with grant option权限的账号如下图：**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_grant.png)
 
+### 功能
 * 提供指定数据库账号信息的预览，包括：用户、权限、密码过期等
 * 提供新建用户操作（新建user@host）
 * 提供新建主机操作（新建user@host中的host）
