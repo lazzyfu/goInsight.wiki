@@ -1,4 +1,4 @@
-- [部署/升级](deploy)
+- [部署/升级](Home)
 - [审核模式](audit-mode)
 - [后台](backend-manager)
   - [账户管理](account-manager)
