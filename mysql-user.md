@@ -1,7 +1,33 @@
 ### 账号信息
 ***
 
-提供数据库账号信息的快速预览，包括：用户、权限、密码过期等，为了安全，不提供修改操作
+* 提供指定数据库账号信息的预览，包括：用户、权限、密码过期等
+* 提供新建用户操作（新建user@host）
+* 提供新建主机操作（新建user@host中的host）
+* 提供修改权限操作（修改user@host的权限）
+* 提供指定账户保护功能（保护user@host中的user，包括host）
 
-如图：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/mysql_user.png)
+
+**账号管理界面预览：**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_preview.png)
+
+**搜索功能（输入搜索内容，点击enter回车键进行搜索）**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_search.png)
+
+**新建用户功能**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_new_user.png)
+
+**新建主机功能**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_new_host.png)
+
+**修改权限功能**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_new_modify_priv.png)
+
+**删除主机功能**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_delete_host.png)
+
+**指定保护的用户(后台操作)**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_protection_user.png)
+
+**保护用户操作**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/mysql_user_manager/user_manager_protection_user_show.png)
