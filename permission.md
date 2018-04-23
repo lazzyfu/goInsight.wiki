@@ -27,4 +27,4 @@
 一个用户角色可以配置多个角色权限
 
 如图：
-
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/user_roles.png)
