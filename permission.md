@@ -21,6 +21,9 @@
 - 定时任务查看权限
 - 定时任务编辑权限
 
+如图：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/role_permission.png)
+
 ### 用户角色
 可自定义用户角色名称，用户角色关联角色权限以及用于描述一个用户的角色，如：zhangsan用户的角色是DBA
 
