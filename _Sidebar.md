@@ -1,5 +1,5 @@
 - [部署/升级](Home)
-- [审核模式](audit-mode)
+- [权限系统](permission)
 - [后台](backend-manager)
   - [账户管理](account-manager)
   - [权限控制](privileges-manager)
