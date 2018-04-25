@@ -9,6 +9,21 @@ docker默认集成了inception服务
 
 请务必按照自己业务需求，对inception的配置文件进行修改，然后重启inception服务
 
+当然，你也可以编辑settings.py文件，指定外部的inception
+```python
+# inception服务地址
+INCEPTION_HOST = '127.0.0.1'
+INCEPTION_PORT = 6033
+
+# inception备份功能数据库地址
+# 和inception配置文件中指定的inception_remote_backup_host、inception_remote_system_user、inception_remote_backup_port
+# inception_remote_system_password一致
+INCEPTION_BACKUP_HOST = '127.0.0.1'
+INCEPTION_BACKUP_USER = 'root'
+INCEPTION_BACKUP_PASSWORD = '123.com'
+INCEPTION_BACKUP_PORT = 3306
+```
+
 ### 须知
 
 何时不生成备份
