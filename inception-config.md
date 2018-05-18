@@ -58,6 +58,7 @@ inception_check_column_default_value=1
 inception_enable_identifer_keyword=1
 inception_osc_check_replication_filters=0
 inception_osc_recursion_method=none
+inception_osc_check_alter=0
 inception_osc_bin_dir=/usr/bin/pt-online-schema-change
 inception_max_update_rows=1000000
 ```
