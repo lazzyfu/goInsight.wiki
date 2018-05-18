@@ -24,7 +24,7 @@ INCEPTION_BACKUP_PASSWORD = '123.com'
 INCEPTION_BACKUP_PORT = 3306
 ```
 
-### 须知
+### 需知
 
 何时不生成备份
 * update ... join语法（貌似inception不支持此类语句）
