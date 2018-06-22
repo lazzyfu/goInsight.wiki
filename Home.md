@@ -137,6 +137,19 @@ step6：访问
 
 最后，浏览器访问：auditsql.example.com即可
 
+由于暂时没时间，忘了更新权限表，请将auditsql.auditsql_permission 表的权限更新为：
+
+```
+can_mysql_user
+can_scheduled
+can_commit
+can_export
+can_execute
+can_approve 
+```
+
+多余的删除即可
+
 
 ## 升级
 ```bash
