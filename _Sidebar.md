@@ -5,3 +5,4 @@
 - [weshell配置](webshell-config)
 - [数据库账号配置](mysql-config)
 - [域名配置](domain-name)
+- [死锁监控](deadlock)
