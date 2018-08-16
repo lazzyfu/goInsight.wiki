@@ -3,4 +3,5 @@
 - [配置LDAP](ldap)
 - [Inception配置](inception-config)
 - [weshell配置](webshell-config)
+- [数据库账号配置](mysql-config)
 - [域名配置](domain-name)
