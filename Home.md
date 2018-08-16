@@ -1,172 +1,369 @@
 部署/升级
 ===============
 
-### 部署（两种部署方式，任选一种即可）
-#### 方式一：源码部署文档（不推荐）
-_[手动部署 install.txt <点击查看>](https://github.com/lazzyfu/AuditSQL/blob/master/media/files/install.txt)_
+# 系统版本要求
+CentOS release 6.9（Inception可能无法再centos7上编译通过，建议选择centos6.x）
+配置：2核4G内存
 
-#### 方式二：Docker部署（已封装成docker镜像，执行拉取，启动服务即可）
-_首先需要安装docker服务，官网：https://www.docker.com/_
-
-_docker加速地址：https://registry.docker-cn.com_
-> docker pull registry.docker-cn.com/lazzyfu/auditsql
-
-> 您也可以使用适用于 Mac 的 Docker 和适用于 Windows 的 Docker 来进行设置
-
-step1：拉取docker镜像
+# 安装依赖包
 ```bash
-docker pull registry.docker-cn.com/lazzyfu/auditsql
+yum -y install net-tools vim lsof lrzsz bzip2-devel gcc gcc-c++ make automake unzip curl curl-devel perl perl-devel expat expat-devel zlib zlib-devel asciidoc xmlto gettext-devel openssh-clients openssl-devel openssl mlocate python-devel openldap-devel
 ```
 
-step2：启动docker容器
+# 安装python
 ```bash
-docker images
-docker run -itd -p 80:8000 --name=auditsql 459ad0efb89d /bin/bash
+cd /usr/local/src
+wget https://www.python.org/ftp/python/3.6.4/Python-3.6.4.tgz
+tar -zxf Python-3.6.4.tgz
+./configure --prefix=/usr && make && make altinstall
 ```
 
-step3：进入docker容器
+# 安装虚拟环境
 ```bash
-docker exec -it 2d91d72dd15f /bin/bash
+pip3.6 install virtualenv -i https://mirrors.aliyun.com/pypi/simple
 ```
 
-step4：修改域名
+# 创建项目所需的虚拟环境venv_py36
+```bash
+cd /root
+virtualenv venv_py36 --python=`which python3.6`
+```
 
+# 修改.bashrc,系统用户登录自动激活虚拟环境。
+# 在vim /root/.bashrc下增加以下命令
+```bash
+source ~/venv_py36/bin/activate
+```
+
+# 安装Git
+```bash
+cd /usr/local/src
+wget https://github.com/git/git/archive/master.zip
+unzip master.zip
+make prefix=/usr all
+make prefix=/usr install
+```
+
+# 在.bashrc下增加以下命令
+```bash
+export PATH=$PATH:/usr/libexec/git-core
+```
+
+# 安装mysql
+```bash
+yum -y install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm
+yum -y install Percona-Server-server-56  Percona-Server-devel-56
+```
+
+# 初始化django环境
+# 拉取django项目代码
+# 拉取后，将settings_bak.py修改为settings.py
+# 创建web目录
+```bash
+mkdir /data/web -p
+cd /data/web && git clone https://github.com/lazzyfu/AuditSQL.git
+chown -R nginx. /data/web
+```
+
+# 安装依赖的django项目开发包
+```bash
+pip3.6 install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+```
+
+
+# 安装redis
+```bash
+yum -y install redis
+```
+
+# 安装nginx
+```bash
+rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+yum -y install nginx
+```
+
+# 配置nginx
+```bash
 vim /etc/nginx/conf.d/nginx.conf
+```
+```text
+server {
+    listen      8000;
+    server_name sqlaudit.example.com;
+    charset     utf-8;
+
+    # max upload size
+    client_max_body_size 75M;
+
+    # django media directory
+    location /media  {
+        alias /data/web/AuditSQL/media;
+    }
+
+    # django static directory
+    location /static {
+        alias /data/web/AuditSQL/static;
+    }
+
+    # uwsgi 反向代理
+    location / {
+        uwsgi_pass  unix://///data/web/AuditSQL_uwsgi.sock;
+
+        # the uwsgi_params file you installed
+        include     /etc/nginx/uwsgi_params;
+    }
+
+    # daphne 反向代理
+    location /ws {
+      proxy_pass http://0.0.0.0:8001;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+      proxy_redirect     off;
+      proxy_set_header   Host $host;
+      proxy_set_header   X-Real-IP $remote_addr;
+      proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header   X-Forwarded-Host $server_name;
+      proxy_read_timeout  36000s;
+      proxy_send_timeout  36000s;
+    }
+      location /ssh {
+          proxy_pass http://0.0.0.0:8001;
+          proxy_http_version 1.1;
+          proxy_set_header Upgrade $http_upgrade;
+          proxy_set_header Connection "upgrade";
+          proxy_redirect     off;
+          proxy_set_header   Host $host;
+          proxy_set_header   X-Real-IP $remote_addr;
+          proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header   X-Forwarded-Host $server_name;
+          proxy_read_timeout  36000s;
+    }
+}
+```
+
+# 安装uwsgi
 ```bash
-# 改成自己的域名
-# 需要做域名解析或者自己本地hosts文件绑定宿主机IP
-server_name auditsql.example.com;
+pip install uwsgi
 ```
 
-step4：修改默认配置
-
-vim /data/web/AuditSQL/AuditSQL/settings.py
-
-修改下面部分
-```python
-#  如果不启用ldap登陆支持，必须注释下面
-AUTHENTICATION_BACKENDS = [
-    # 'django_auth_ldap.backend.LDAPBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
-
-# 邮箱账号
-## 修改成自己公司的邮箱账户
-## 该账户用于实时发送审核邮件
-## 不配置，则无法发送通知
-EMAIL_HOST = 'smtp.163.com'
-EMAIL_PORT = 25
-EMAIL_HOST_USER = 'lazzyfu'
-EMAIL_HOST_PASSWORD = '123.com'
-EMAIL_USE_TLS = False
-EMAIL_FROM = 'lazzyfu@163.com'
-
-# LDAP配置
-## 若不使用LDAP进行认证，注释上面的'django_auth_ldap.backend.LDAPBackend'
-## ldap 服务器地址
-AUTH_LDAP_SERVER_URI = "ldap://XXX.NET"
-# AUTH_LDAP_START_TLS = True
-AUTH_LDAP_ALWAYS_UPDATE_USER = True
-## ldap绑定用户名，用户所在的绝对路径
-AUTH_LDAP_BIND_DN = "CN=lazzyfu,OU=xx,DC=xx,DC=xx"
-## ldap绑定用户名的密码
-AUTH_LDAP_BIND_PASSWORD = "123.com"
-## 搜索
-AUTH_LDAP_USER_SEARCH = LDAPSearch("OU=xx科技,OU=xxx集团,DC=XXX,DC=NET", ldap.SCOPE_SUBTREE, "(CN=%(user)s)")
-
-# 下面字段必须存在
-## username：用户名
-## email：邮箱地址
-## displayname：对应的昵称或中文名
-## key：为数据库字段
-## value：为ldap对应字段
-AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'displayName'}
-
-# 若需要调试ldap，不注释下面代码
-# logger = logging.getLogger('django_auth_ldap')
-# logger.addHandler(logging.StreamHandler())
-# logger.setLevel(logging.DEBUG)
-```
-
-step5：开启服务(请务必确保下面服务启动)
-
-#启动mysql
+# 配置uwsgi
 ```bash
-chown -R mysql:mysql /var/lib/mysql
-service mysql start
+vim /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+```
+```text
+[uwsgi]
+# nginx用户的uid
+uid = nginx
+chdir = /data/web/AuditSQL
+module = AuditSQL.wsgi
+home = /root/venv_py36
+socket = /data/web/AuditSQL_uwsgi.sock
+master = true
+processes = 4
+threads = 2
+max-requests = 6000
+chmod-socket = 664
+vacuum = true
+daemonize = /var/log/uwsgi.log
 ```
 
-#启动redis
+# 配置数据库(字符集utf8，否则执行python manage.py migrate会报编码错误)
 ```bash
-service redis start
+create database auditsql character set utf8
 ```
 
-#启动uwsgi服务
+# 初始化数据表
+```bash
+cd /data/web/AuditSQL
+python manage.py migrate
+```
+
+# 处理静态文件
+```bash
+python manage.py collectstatic
+```
+
+# 启动uwsgi
 ```bash
 uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
 ```
 
-#启动asgi服务
+# 启动daphne服务（服务websocket）
 ```bash
 cd /data/web/AuditSQL
 nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
 ```
 
-#启动nginx服务
+# 启动nginx
 ```bash
 service nginx start
 ```
 
-#启动celery服务
+# 启动redis
+# redis默认配置即可
+```bash
+service redis start
+```
+
+
+# 配置celery启动脚本
+# 同级目录下有celeryd文件
+```bash
+vim /etc/init.d/celeryd
+chmod +x /etc/init.d/celeryd
+```
+
+# 编辑celery配置文件
+```bash
+vim /etc/default/celeryd
+```
+```text
+# Names of nodes to start
+#   most people will only start one node:
+CELERYD_NODES="worker1"
+#   but you can also start multiple and configure settings
+#   for each in CELERYD_OPTS
+#CELERYD_NODES="worker1 worker2 worker3"
+#   alternatively, you can specify the number of nodes to start:
+#CELERYD_NODES=10
+
+# Absolute or relative path to the 'celery' command:
+CELERY_BIN="/root/venv/bin/celery"
+#CELERY_BIN="/virtualenvs/def/bin/celery"
+
+# App instance to use
+# comment out this line if you don't use an app
+CELERY_APP="AuditSQL"
+# or fully qualified:
+#CELERY_APP="proj.tasks:app"
+
+# Where to chdir at start.
+CELERYD_CHDIR="/data/web/AuditSQL/AuditSQL/"
+
+# Extra command-line arguments to the worker
+CELERYD_OPTS="--time-limit=7200 --concurrency=8 -B"
+# Configure node-specific settings by appending node name to arguments:
+#CELERYD_OPTS="--time-limit=300 -c 8 -c:worker2 4 -c:worker3 2 -Ofair:worker1"
+
+# Set logging level to DEBUG
+#CELERYD_LOG_LEVEL="DEBUG"
+
+# %n will be replaced with the first part of the nodename.
+CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
+CELERYD_PID_FILE="/var/run/celery/%n.pid"
+
+# Workers should run as an unprivileged user.
+#   You need to create this user manually (or you can choose
+#   a user/group combination that already exists (e.g., nobody).
+CELERYD_USER="root"
+CELERYD_GROUP="root"
+
+# If enabled pid and log directories will be created if missing,
+# and owned by the userid/group configured.
+CELERY_CREATE_DIRS=1
+```
+
+# 启动celery
 ```bash
 /etc/init.d/celeryd start
 ```
 
-#启动inception服务
+
+# 安装Inception
+# 安装到/opt/inception目录下
+# 自己去github上搜索Inception下载，安装即可
 ```bash
+unzip inception-master.zip
+cd inception-master
+vim inception_build.sh
+```
+```text
+# 修改为：
+-DCMAKE_INSTALL_PREFIX=/opt/inception
+```
+```bash
+./inception_build.sh debug
+```
+
+# 配置inception
+```bash
+vim /etc/inception.cnf
+```
+```text
+[inception]
+general_log=1
+general_log_file=/opt/inception/inception.log
+port=6033
+socket=/opt/inception/incption.socket
+character-set-client-handshake=0
+character-set-server=utf8
+inception_remote_system_password=123.com
+inception_remote_system_user=root
+inception_remote_backup_port=3306
+inception_remote_backup_host=127.0.0.1
+inception_support_charset=utf8,utf8mb4
+inception_enable_nullable=0
+inception_check_primary_key=1
+inception_check_column_comment=1
+inception_check_table_comment=1
+inception_osc_min_table_size=1
+inception_ddl_support=1
+inception_enable_blob_type=1
+inception_check_column_default_value=1
+inception_enable_identifer_keyword=1
+inception_osc_check_replication_filters=0
+inception_osc_recursion_method=none
+inception_osc_bin_dir=/usr/bin/pt-online-schema-change
+inception_check_timestamp_default=OFF
+inception_enable_nullable=ON
+inception_merge_alter_table=OFF
+inception_max_update_rows=10000000
+```
+
+# 启动inception
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
+
+# 汇总启动命令
 ```
-
-step6：访问
-
-如果没有域名解析，请在本机hosts文件中绑定域名，例如：宿主机IP为：10.72.63.127
-
-```bash
-10.72.63.127 auditsql.example.com
-```
-
-最后，浏览器访问：auditsql.example.com即可
-
-由于暂时没时间，忘了更新权限表，请将auditsql.auditsql_permission 表的权限更新为：
-
-```
-can_mysql_user
-can_scheduled
-can_commit
-can_export
-can_execute
-can_approve 
-```
-
-多余的删除即可
-
-
-## 升级
-```bash
+chown -R mysql:mysql /var/lib/mysql
+service mysql restart
+service redis restart
+uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
 cd /data/web/AuditSQL
-
-# 如果存在冲突文件，请删除本地冲突文件
-# 拉取更新的代码
-git pull
-
-# 安装可能需要的更新依赖包
-pip3.6 install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
-
-# 创建表结构
-python manage.py migrate
-
-# 拷贝静态文件
-python manage.py collectstatic
-
-# 最后重启相关服务
+nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
+chown -R nginx. /data/web/
+service nginx restart
+/etc/init.d/celeryd restart
 ```
+
+最后在在crontab里面添加如下：
+crontab -e
+```
+# 杀掉inception并启动，清除僵尸进程
+40 23 */1 * * ps -ef |grep inception |awk '{print $2}' |head -2|xargs kill -9
+41 23 */1 * * nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
+```
+
+部署完成，最后需要修改pymysql文件，解决如下问题：
+问题1：Pymysql在链接inception在判断版本时出现value error
+解决办法：
+修改Pymysql文件夹内的connections.py
+修改为如下：
+```
+self.server_version = '5.7.18-16-log'
+if int(self.server_version.split('.', 1)[0]) >= 5:
+   self.client_flag |= CLIENT.MULTI_RESULTS
+```
+
+问题2：Inception始终反馈"Must start as begin statement"的语法错误
+解决办法：
+修改Pymysql文件夹内的cursors.py
+修改为如下：
+```
+if not self._defer_warnings:
+    # self._show_warnings()
+    pass
+```
+
+
