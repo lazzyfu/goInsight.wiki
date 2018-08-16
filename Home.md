@@ -55,6 +55,8 @@ export PATH=$PATH:/usr/libexec/git-core
 ```bash
 yum -y install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm
 yum -y install Percona-Server-server-56  Percona-Server-devel-56
+
+设置mysql的root密码为：123.com，也可设置为其他，但是下面的settings.py文件记得要改过来
 ```
 
 #初始化django环境
