@@ -1,6 +1,10 @@
 安装部署
 ===============
 
+_tips：_
+
+_下面的nginx中的域名务必改成自己的，谢谢_
+
 #系统版本要求
 
 CentOS release 6.9（Inception可能无法在centos7上编译通过，建议选择centos6.x）
