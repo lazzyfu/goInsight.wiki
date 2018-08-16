@@ -29,4 +29,13 @@ flush privileges;
 生产环境：如果是数据执行审核目的，请选择：主库，对应值为：1，如果提供给用户查询，请选择：从库，对应值为：0
 
 
+3. 配置采集任务（必须的，系统会自动采集配置实例的信息到表：auditsql_mysql_schema）
+进入后台，PERIODIC TASKS -> Periodic tasks -> 增加PERIODIC TASKS 
 
+输入：
+```text
+名称：收集schema信息
+Interval: 新建个，every minute
+```
+
+最后观察表：auditsql_mysql_schema 是否有采集到信息
