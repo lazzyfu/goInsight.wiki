@@ -2,7 +2,9 @@
 ===============
 
 #系统版本要求
+
 CentOS release 6.9（Inception可能无法再centos7上编译通过，建议选择centos6.x）
+
 配置：2核4G内存
 
 #安装依赖包
@@ -335,15 +337,20 @@ service nginx restart
 最后在在crontab里面添加如下：
 ```text
 crontab -e
+
 #杀掉inception并启动，清除僵尸进程
 40 23 */1 * * ps -ef |grep inception |awk '{print $2}' |head -2|xargs kill -9
 41 23 */1 * * nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
 部署完成，最后需要修改pymysql文件，解决如下问题：
+
 问题1：Pymysql在链接inception在判断版本时出现value error
+
 解决办法：
+
 修改Pymysql文件夹内的connections.py
+
 修改为如下：
 ```text
 self.server_version = '5.7.18-16-log'
@@ -352,8 +359,11 @@ if int(self.server_version.split('.', 1)[0]) >= 5:
 ```
 
 问题2：Inception始终反馈"Must start as begin statement"的语法错误
+
 解决办法：
+
 修改Pymysql文件夹内的cursors.py
+
 修改为如下：
 ```txt
 if not self._defer_warnings:
