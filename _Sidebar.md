@@ -2,4 +2,5 @@
 - [初始化数据](permission)
 - [配置LDAP](ldap)
 - [Inception配置](inception-config)
+- [weshell配置](webshell-config)
 - [域名配置](domain-name)
