@@ -177,6 +177,8 @@ create database auditsql character set utf8
 
 #配置django的settings.py文件
 ```text
+cp settings_bak.py settings.py
+
 # 数据库连接
 DATABASES = {
     'default': {
