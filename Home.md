@@ -3,7 +3,7 @@
 
 #系统版本要求
 
-CentOS release 6.9（Inception可能无法再centos7上编译通过，建议选择centos6.x）
+CentOS release 6.9（Inception可能无法在centos7上编译通过，建议选择centos6.x）
 
 配置：2核4G内存
 
