@@ -175,6 +175,70 @@ daemonize = /var/log/uwsgi.log
 create database auditsql character set utf8
 ```
 
+#配置django的settings.py文件
+```text
+# 数据库连接
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'auditsql',
+        'USER': 'root',
+        'HOST': 'localhost',
+        'PASSWORD': '123.com',
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'charset': 'utf8mb4'
+        }
+    }
+}
+
+# ldap配置
+# 根据公司的ldap进行配置
+AUTH_LDAP_SERVER_URI = "ldap://192.168.200.1"
+# AUTH_LDAP_START_TLS = True
+AUTH_LDAP_ALWAYS_UPDATE_USER = True
+
+AUTH_LDAP_BIND_DN = "uid=devops,cn=users,cn=accounts,dc=test,dc=com"
+AUTH_LDAP_BIND_PASSWORD = "devops123.com"
+AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBTREE, "(uid=%(user)s)")
+
+# 下面字段必须存在，管理字段可自定义
+# username：用户名
+# email：邮箱地址
+# displayname：对应的昵称或中文名
+# 按照自己公司的ldap字段进行修改映射
+AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName'}
+
+# 若需要调试ldap，不注释下面代码
+# logger = logging.getLogger('django_auth_ldap')
+# logger.addHandler(logging.StreamHandler())
+# logger.setLevel(logging.DEBUG)
+
+# Inception配置
+# 直接使用本地的mysql作为备份主机
+INCEPTION_HOST = '127.0.0.1'
+INCEPTION_PORT = 6033
+INCEPTION_BACKUP_HOST = '127.0.0.1'
+INCEPTION_BACKUP_USER = 'root'
+INCEPTION_BACKUP_PASSWORD = '123.com'
+INCEPTION_BACKUP_PORT = 3306
+
+
+# webshell主机，使用本机地址即可
+WEBSHELL_HOST = '127.0.0.1'
+WEBSHELL_PORT = 22
+WEBSHELL_USER = 'webshell'
+WEBSHELL_PASSWORD = 'webshell123.com'
+
+# 远程mysql的用户名和密码
+# 用来连接远程mysql库
+# 所有mysql实例必须建立该用户和授权，用户名和密码自定义即可
+REMOTE_MYSQL_USER = 'incep_user'
+REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
+
+```
+
+
 #初始化数据表
 ```bash
 cd /data/web/AuditSQL
