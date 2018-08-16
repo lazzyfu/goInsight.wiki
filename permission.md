@@ -1,33 +1,39 @@
-### 权限系统
+### 初始化数据
 ***
 
-### 项目分组
-**包括**：
-- 用户账户
-- 联系人
-- 数据库连接账号
+#初始化权限表
+```sql
+INSERT INTO `auditsql_permission`
+VALUES
+('1', 'can_offline_mysql_query', '线下环境数据查询权限', now(), now()),
+('2', 'can_admin', '管理员权限', now(), now()),
+('3', 'can_online_mysql_query', '线上环境数据查询权限', now(), now()),
+('4', 'can_commit', '提交权限', now(), now()),
+('5', 'can_execute', '执行权限', now(), now()),
+('6', 'can_approve', '审批权限', now(), now());
+```
 
-**说明**：
-每个项目组直接互相隔离，一个用户/联系人/数据库连接账号可以同时属于多个项目组
 
-### 角色权限
-提供了8个用户角色权限：
-- 提交审核权限
-- 审批权限
-- 执行权限
-- 数据导出权限
-- 数据库账号查看权限
-- 数据库账号编辑权限
-- 定时任务查看权限
-- 定时任务编辑权限
+#初始化后台admin账号，初始密码为：1234.com
 
-如图：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/role_permission.png)
+#该账户用于：http://192.168.xx.xxx/admin后台使用
+```sql
+INSERT INTO `auditsql_useraccount` VALUES ('pbkdf2_sha256$100000$farbqHMCvAHO$yMCvt0uhkYWMZOag3Xey/9sm3UezUHbVy87belthrxQ=', now(), '1', 'admin', '', '', '', '1', now(), '1', 'img/avatar1.png', '后台管理员', '1', '1234567890');
+```
 
-### 用户角色
-可自定义用户角色名称，用户角色关联角色权限以及用于描述一个用户的角色，如：zhangsan用户的角色是DBA
+#初始化角色和角色权限
+#默认两个角色，不可变更
+```sql
+INSERT INTO `auditsql_roles` VALUES ('1', '开发', now(), now()), ('2', 'DBA', now(), now());
 
-一个用户角色可以配置多个角色权限
-
-如图：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/user_roles.png)
+INSERT INTO `auditsql_permission_detail` VALUES
+('1', now(), now(), '3', '1'),
+('2', now(), now(), '1', '1'),
+('3', now(), now(), '4', '1'),
+('4', now(), now(), '6', '2'),
+('5', now(), now(), '5', '2'),
+('6', now(), now(), '4', '2'),
+('7', now(), now(), '3', '2'),
+('8', now(), now(), '2', '2'),
+('9', now(), now(), '1', '2');
+```
