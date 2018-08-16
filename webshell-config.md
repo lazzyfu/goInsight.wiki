@@ -26,3 +26,9 @@ ln -s /usr/bin/mongo /home/webshell/bin/mongo
 ln -s /usr/bin/redis-cli /home/webshell/bin/redis-cli
 ```
 
+后台配置
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/webshell-config.png)
+
+最后绑定给用户：
+在后台->账户配置->账户,打开需要授权的用户，有个：WEBSHELL授权，选择，保存即可
