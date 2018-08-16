@@ -1,12 +1,8 @@
-### 配置域名
+### 配置域名和钉钉机器人
 
 ***
-为了能在邮件中实现友好的提升，请在后台配置下域名部分，该部分只配置一条记录
+该域名用于钉钉推送中，url链接快捷使用
 
-如图：
-邮件部分输出：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/domain-name-tips.png)
+以DBA角色登陆http://127.0.0.1:8000/projects/sys/config/
 
-后台配置：
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/gif/domain-name.png)
-
+然后分别设置域名和钉钉机器人地址，钉钉机器人如何申请请参考钉钉文档
