@@ -1,5 +1,5 @@
 - [部署/升级](Home)
-- [权限系统](permission)
+- [初始化数据](permission)
 - [后台](backend-manager)
   - [账户管理](account-manager)
   - [配置数据库连接账号](db-config)
