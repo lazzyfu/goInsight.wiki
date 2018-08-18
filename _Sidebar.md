@@ -1,8 +1,5 @@
 - [部署/升级](Home)
-- [初始化数据](permission)
-- [配置LDAP](ldap)
 - [Inception配置](inception-config)
-- [weshell配置](webshell-config)
 - [数据库账号配置](mysql-config)
 - [域名配置](domain-name)
 - [死锁监控](deadlock)
