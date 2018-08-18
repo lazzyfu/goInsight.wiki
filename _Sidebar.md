@@ -4,3 +4,4 @@
 - [Inception配置](inception-config)
 - [推送域名配置](domain-name)
 - [配置死锁监控](deadlock)
+- [配置mysql&mongodb&redis查询](db_query)
