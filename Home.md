@@ -141,3 +141,9 @@ uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
 # 重启nginx
 service nginx restart
 ```
+
+如何升级
+---------
+cd /data/web/AuditSQL
+git pull
+然后冲去uwsgi和nginx服务即可
