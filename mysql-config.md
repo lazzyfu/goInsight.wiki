@@ -14,7 +14,7 @@ REMOTE_MYSQL_USER = 'incep_user'
 REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
 ```
 
-***step2*：在所有环境的数据库中创建用户
+**step2**：在所有环境的数据库中创建用户
 ```sql
 create user 'incep_user'@'%' identified by 'Incep@123.com';
 grant all privileges on *.* to 'incep_user'@'%';
