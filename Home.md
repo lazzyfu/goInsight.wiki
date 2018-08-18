@@ -58,6 +58,8 @@
 
 ```bash
 docker pull lazzyfu/sqlaudit
+或者（下面加速）：
+docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
 **step2**：启动容器
