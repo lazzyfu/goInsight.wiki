@@ -64,4 +64,11 @@ docker ps -a
 docker exec -it a8ca385bc290 /bin/bash
 ```
 
-**step3**：
+**step3**：配置域名
+```bash
+# 将域名修改为自己自定义的域名
+vim /etc/nginx/conf.d/nginx.conf
+
+# 更改server_name即可
+`server_name sqlaudit.example.com;`
+```
