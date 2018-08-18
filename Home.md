@@ -2,10 +2,6 @@
 ---------
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器，欢迎大家的下载使用。该审核系统，支持批量提交、批量串行处理以及实时输出处理的进度
 
-**拉取docker镜像**
----------
-docker pull lazzyfu/auditsql
-
 **简单介绍**
 -----------
 **目的：**
@@ -47,3 +43,25 @@ docker pull lazzyfu/auditsql
 由于连接的都是slave，因此支持只读操作，同时请确保数据的安全
 ```
 
+**部署**
+---------
+**step1**：拉取docker镜像
+
+```bash
+docker pull lazzyfu/sqlaudit
+```
+
+**step2**：启动容器
+```bash
+# 找出刚拉取的容器image id，假设为：0a2b9265372d
+docker images
+
+# 启动容器，8000端口不可变，80端口自定义即可
+docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
+
+# 获取容器的id，并进入容器，假设为：a8ca385bc290
+docker ps -a
+docker exec -it a8ca385bc290 /bin/bash
+```
+
+**step3**：
