@@ -84,6 +84,17 @@ server_name sqlaudit.example.com;
 
 **step4**：配置LDAP，实现登陆认证
 ```python
+# 如果没有域或ldap账户
+# 请注释掉如下：
+# 然后登陆后台，手动创建用户
+# Enable ldap backend support
+AUTHENTICATION_BACKENDS = [
+    # 'django_auth_ldap.backend.LDAPBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+```
+
+```python
 cd /data/web/AuditSQL/AuditSQL/
 vim settings.py
 
