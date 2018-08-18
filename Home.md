@@ -124,9 +124,26 @@ uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
 cd /data/web/AuditSQL
 nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
 
-#启动nginx
+# 启动nginx
 service nginx restart
 
 # 启动celery
 /etc/init.d/celeryd restart
+
+# 启动inception
+nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
+```
+
+最后：
+每次修改项目配置文件后，需重启如下服务，否则不生效
+```bash
+# 找出uwsgi的父id，然后kill掉，假设为：1322
+ps -ef |grep uwsgi
+kill -3 1322
+
+# 然后在启动uwsgi
+uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+
+# 重启nginx
+service nginx restart
 ```
