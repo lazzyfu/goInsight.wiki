@@ -2,6 +2,14 @@
 ---------
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器，欢迎大家的下载使用。该审核系统，支持批量提交、批量串行处理以及实时输出处理的进度
 
+```text
+假设你配置的域名为：sqlaudit.example.com
+前台地址：http://sqlaudit.example.com
+后台地址：http://sqlaudit.example.com/admin
+后台默认账户：admin
+后台默认账户密码：1234.com
+```
+
 **简单介绍**
 -----------
 **目的：**
