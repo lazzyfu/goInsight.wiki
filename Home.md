@@ -74,12 +74,10 @@ server_name sqlaudit.example.com;
 ```
 
 **step4**：配置LDAP，实现登陆认证
-```bash
+```python
 cd /data/web/AuditSQL/AuditSQL/
 vim settings.py
-```
 
-```python
 # 修改为自己公司的ldap服务器地址
 AUTH_LDAP_SERVER_URI = "ldap://192.168.200.1"
 
@@ -93,4 +91,17 @@ AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBT
 # username：用户名, email：邮箱地址, displayname：对应的昵称或中文名
 # 按照自己公司的ldap字段进行修改映射
 AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName'}
+```
+
+**step4**：配置目标环境集群MySQL账号，实现审核和操作
+```python
+cd /data/web/AuditSQL/AuditSQL/
+vim settings.py
+
+# 远程mysql的用户名和密码
+# 用来连接远程mysql库
+# 所有mysql实例必须建立该用户和授权，用户名和密码自定义即可
+# 
+REMOTE_MYSQL_USER = 'incep_user'
+REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
 ```
