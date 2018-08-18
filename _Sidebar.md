@@ -1,5 +1,5 @@
 - [部署/升级](Home)
+- [配置数据库集群](mysql-config)
 - [Inception配置](inception-config)
-- [数据库账号配置](mysql-config)
-- [域名配置](domain-name)
-- [死锁监控](deadlock)
+- [推送域名配置](domain-name)
+- [配置死锁监控](deadlock)
