@@ -93,7 +93,7 @@ AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBT
 AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName'}
 ```
 
-**step4**：配置目标环境集群MySQL账号，实现审核和操作
+**step5**：配置目标环境集群MySQL账号，实现审核和操作
 ```python
 cd /data/web/AuditSQL/AuditSQL/
 vim settings.py
@@ -107,4 +107,26 @@ vim settings.py
 # flush privileges;
 REMOTE_MYSQL_USER = 'incep_user'
 REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
+```
+**step6**：服务管理
+```bash
+# 启动mysql服务
+chown -R mysql:mysql /var/lib/mysql
+service mysql restart
+
+# 启动redis
+service redis restart
+
+# 启动uwsgi服务
+uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+
+# 启动asgi服务
+cd /data/web/AuditSQL
+nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
+
+#启动nginx
+service nginx restart
+
+# 启动celery
+/etc/init.d/celeryd restart
 ```
