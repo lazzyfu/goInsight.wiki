@@ -1,5 +1,21 @@
 目标数据库账号配置
-***
+
+
+**step5**：配置目标环境集群MySQL账号，实现审核和操作
+```python
+cd /data/web/AuditSQL/AuditSQL/
+vim settings.py
+
+# 远程mysql的用户名和密码
+# 用来连接远程mysql库
+# 所有mysql实例必须建立该用户和授权，用户名和密码自定义即可
+# 下面的用户为：inception调用，inception使用的权限较大，因此我直接设置为了ALL PRIVILEGES
+# create user 'incep_user'@'%' identified by 'Incep@123.com';
+# grant all privileges on *.* to 'incep_user'@'%';
+# flush privileges;
+REMOTE_MYSQL_USER = 'incep_user'
+REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
+```
 
 ```bash
 vim settings.py
