@@ -1,5 +1,5 @@
 - [部署/升级](Home)
-- [用户认证介绍]（user-auth）
+- [用户认证介绍](user-auth)
 - [配置数据库集群](mysql-config)
 - [Inception配置](inception-config)
 - [推送域名配置](domain-name)
