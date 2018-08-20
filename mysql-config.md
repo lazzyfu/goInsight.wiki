@@ -3,7 +3,7 @@
 假设您有三套环境，分别为：测试环境、预发布环境、生产环境，支持多实例或多集群
 
 配置模板如下图：
-
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/db_config.png)
 
 **step1**：
 
