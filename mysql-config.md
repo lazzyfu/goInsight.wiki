@@ -1,23 +1,24 @@
 目标数据库账号配置
 ---------
-假设您有三套环境，分别为：测试环境、预发布环境、生产环境，支持多实例或多集群
+假设您有三套环境，分别为：测试环境、预发布环境、生产环境(支持多实例或多集群)
+
+如果您需要对这些环境进行审核或提供查询功能，那么您需要对每套环境进行绑定
 
 配置模板如下图：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/db_config.png)
 
-**step1**：
+**step1**：指定用户名和密码
 
 ```bash
-vim settings.py
+vim /data/web/AuditSQL/AuditSQL/settings.py
 
-# 远程mysql的用户名和密码
-# 用来连接远程mysql库
+# 配置连接远程各个环境mysql的用户名和密码
 # 所有mysql实例必须建立该用户和授权，用户名和密码自定义即可
 REMOTE_MYSQL_USER = 'incep_user'
 REMOTE_MYSQL_PASSWORD = 'Incep@123.com'
 ```
 
-**step2**：在所有环境的数据库中创建用户
+**step2**：在所有环境的数据库中创建用户，这个权限是Inception需要的
 ```sql
 create user 'incep_user'@'%' identified by 'Incep@123.com';
 grant all privileges on *.* to 'incep_user'@'%';
@@ -28,11 +29,16 @@ flush privileges;
 ```text
 打开：数据库主机配置
 点击：增加数据库主机配置，完成填写
-非生产环境，统一选择：主库，对应值为：1
-生产环境：如果是数据执行审核目的，请选择：主库，对应值为：1，如果提供给用户查询，请选择：从库，对应值为：0
+
+非生产环境：
+统一选择：主库，对应值为：1
+
+生产环境：
+如果是数据执行审核目的，请选择：主库，对应值为：1
+如果提供给用户查询，请选择：从库，对应值为：0
 ```
 
-**step3**：配置采集任务（必须的，系统会自动采集配置实例的信息到表：auditsql_mysql_schema）
+**step3**：配置采集任务（必须的，系统会自动采集您刚才配置的实例的信息到表：auditsql_mysql_schema）
 ```text
 进入后台，PERIODIC TASKS -> Periodic tasks -> 增加PERIODIC TASKS 
 输入：
@@ -43,7 +49,7 @@ Interval: 新建个every minute
 
 **注意：**
 ```
-sqlaudit系统不会采集如下的库：
+该系统不会采集如下的库：
 'information_schema', 'mysql', 'percona', 'performance_schema', 'sys', 'test'
 ```
 
