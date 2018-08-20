@@ -147,5 +147,7 @@ service nginx restart
 如何升级
 ---------
 cd /data/web/AuditSQL
+
 git pull
-然后冲去uwsgi和nginx服务即可
+
+然后重启uwsgi和nginx服务即可
