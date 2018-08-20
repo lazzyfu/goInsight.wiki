@@ -34,7 +34,8 @@ flush privileges;
 进入后台，PERIODIC TASKS -> Periodic tasks -> 增加PERIODIC TASKS 
 输入：
 名称：收集schema信息
-Interval: 新建个，every minute
+Task(Register)：mstats.tasks.sync_schemas
+Interval: 新建个every minute
 ```
 
-最后观察表：auditsql_mysql_schema 是否有采集到信息
+1分钟后，观察表：auditsql_mysql_schema 是否有采集到信息
