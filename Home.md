@@ -84,7 +84,7 @@ vim /etc/nginx/conf.d/nginx.conf
 server_name sqlaudit.example.com;
 ```
 
-**step4**：配置LDAP，实现登陆认证
+**step4**：配置LDAP，实现登陆认证（这个不通，可能无法登陆）
 ```python
 cd /data/web/AuditSQL/AuditSQL/
 vim settings.py
