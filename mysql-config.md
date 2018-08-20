@@ -38,4 +38,14 @@ Task(Register)：mstats.tasks.sync_schemas
 Interval: 新建个every minute
 ```
 
-1分钟后，观察表：auditsql_mysql_schema 是否有采集到信息
+**注意：**
+```
+sqlaudit系统不会采集如下的库：
+'information_schema', 'mysql', 'percona', 'performance_schema', 'sys', 'test'
+```
+
+配置完成后，请确保celeryd服务运行，1分钟后，可以观察表：auditsql_mysql_schema是否采集到信息
+
+若是没有采集到信息，请检查：
+1. sqlaudit服务器是否能否访问目标环境数据库
+2. 是否存在不包含上述不采集的库名
