@@ -174,4 +174,8 @@ cd /data/web/AuditSQL
 
 git pull
 
-然后重启uwsgi和nginx服务即可
+python manager.py migrate
+
+python manager.py collectstatic
+
+然后重启uwsgi, nginx, celeryd服务即可
