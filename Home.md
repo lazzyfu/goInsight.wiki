@@ -84,12 +84,36 @@ vim /etc/nginx/conf.d/nginx.conf
 server_name sqlaudit.example.com;
 ```
 
-**step4**：配置LDAP，实现登陆认证
+**step4**：配置用户认证
+支持两种认证方式：
+
+1. 后台管理员自行创建用户
+此时需要管理员自行创建用户，分配给开发使用
+```python
+cd /data/web/AuditSQL/AuditSQL/
+vim settings.py
+
+# 注释掉'django_auth_ldap.backend.LDAPBackend'
+# 其他ldap配置的都不需要修改
+
+AUTHENTICATION_BACKENDS = [
+    #'django_auth_ldap.backend.LDAPBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+```
+
+2. 集成域或LDAP进行用户认证
 ```python
 cd /data/web/AuditSQL/AuditSQL/
 vim settings.py
 
 # 修改为自己公司的ldap服务器地址
+# 不注释'django_auth_ldap.backend.LDAPBackend'
+AUTHENTICATION_BACKENDS = [
+    'django_auth_ldap.backend.LDAPBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
 AUTH_LDAP_SERVER_URI = "ldap://192.168.200.1"
 
 # uid为用户名，需要单独绑定一个账号用于认证
@@ -103,7 +127,6 @@ AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBT
 # 按照自己公司的ldap字段进行修改映射
 AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName'}
 ```
-
 
 **step5**：服务管理
 ```bash
