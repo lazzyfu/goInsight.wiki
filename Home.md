@@ -84,27 +84,7 @@ vim /etc/nginx/conf.d/nginx.conf
 server_name sqlaudit.example.com;
 ```
 
-**step4**：配置LDAP，实现登陆认证（这个不通，可能无法登陆）
-```python
-cd /data/web/AuditSQL/AuditSQL/
-vim settings.py
-
-# 修改为自己公司的ldap服务器地址
-AUTH_LDAP_SERVER_URI = "ldap://192.168.200.1"
-
-# uid为用户名，需要单独绑定一个账号用于认证
-AUTH_LDAP_BIND_DN = "uid=devops,cn=users,cn=accounts,dc=test,dc=com"
-# uid对应用户的密码
-AUTH_LDAP_BIND_PASSWORD = "devops123.com"
-AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBTREE, "(uid=%(user)s)")
-
-# 下面字段必须存在，管理字段可自定义
-# username：用户名, email：邮箱地址, displayname：对应的昵称或中文名
-# 按照自己公司的ldap字段进行修改映射
-AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName'}
-```
-
-**step5**：服务管理
+**step4**：服务管理
 ```bash
 # 启动mysql服务
 chown -R mysql:mysql /var/lib/mysql
