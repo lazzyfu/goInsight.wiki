@@ -2,6 +2,9 @@
 ---------
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器，欢迎大家的下载使用。该审核系统，支持批量提交、批量串行处理以及实时输出处理的进度
 
+当然你也可以手动部署，较为麻烦，参考：
+![](https://github.com/lazzyfu/AuditSQL/blob/master/deploy/install.txt)
+
 ```text
 假设你配置的域名为：sqlaudit.example.com
 前台地址：http://sqlaudit.example.com
