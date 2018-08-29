@@ -7,6 +7,7 @@ MySQL生产环境数据库操作
 
 前提：
 为了保证生产环境主库的安全、因此开发的查询都会走从库，生产查询从库添加参数配置如下图：
+
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/slave-query.png)
 
 
