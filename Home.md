@@ -157,6 +157,8 @@ service nginx restart
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
+记得更新下最新的代码，git pull哦
+
 最后：
 每次修改项目配置文件后，需重启如下服务，否则不生效
 ```bash
