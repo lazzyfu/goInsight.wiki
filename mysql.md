@@ -8,11 +8,17 @@
 2. 该系统到目标数据库网络必须是连通的
 ```
 
-**如下图**
+## 如下图
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_1.png)
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_2.png)
+
+**提示**
+```text
+生产环境：需要定义2个实例，一个用途`审核`，一个用途`查询`。主要是考虑到生产业务安全，因此`查询`建议配置为：`审核`的从库
+非生产环境：不需要定义2个实例，`审核`也支持`查询`
+```
 
 **配置**
 
