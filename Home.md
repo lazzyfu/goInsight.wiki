@@ -107,10 +107,10 @@ nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 
 访问：http://sqlaudit.example.com，看是否可以打开页面
 
-访问：http://sqlaudit.example.com/admin，输入：`admin / 1234.com` 看是否可以登录
+访问：http://sqlaudit.example.com/admin，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 
-# 调试
+## 调试
 
 每次修改项目配置文件后，需重启如下服务，否则不生效
 
@@ -121,7 +121,7 @@ uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 service nginx restart
 ```
 
-# 升级
+## 升级
 
 ```bash
 cd /data/web/sqlaudit
