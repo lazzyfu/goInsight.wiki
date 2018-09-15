@@ -79,7 +79,7 @@ AUTH_LDAP_USER_SEARCH = LDAPSearch("ou=people,dc=tt,dc=com", ldap.SCOPE_SUBTREE,
 AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName', 'mobile': 'mobile'}
 ```
 
-**step5**：服务管理
+**step5**：依次启动服务
 ```bash
 # 启动mysql服务
 chown -R mysql:mysql /var/lib/mysql
@@ -105,19 +105,24 @@ service nginx restart
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
-最后：
+访问：http://sqlaudit.example.com，看是否可以打开页面
+
+访问：http://sqlaudit.example.com/admin，输入：`admin / 1234.com` 看是否可以登录
+
+
+# 调试
 
 每次修改项目配置文件后，需重启如下服务，否则不生效
 
-# 执行`ps -ef |grep uwsgi`找出uwsgi的父id，然后kill掉，假设为：1322
+执行`ps -ef |grep uwsgi`找出uwsgi的父id，然后kill掉，假设为：1322
 ```bash
 kill -3 1322
 uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 service nginx restart
 ```
 
-如何升级
----------
+# 升级
+
 ```bash
 cd /data/web/sqlaudit
 
