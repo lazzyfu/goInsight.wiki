@@ -1,80 +1,34 @@
-安装部署
----------
-为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器，欢迎大家的下载使用。该审核系统，支持批量提交、批量串行处理以及实时输出处理的进度
+# 安装部署
 
-当然你也可以手动部署，较为麻烦，参考：
-[install.txt](https://github.com/lazzyfu/AuditSQL/blob/master/deploy/install.txt)
+为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器(可以理解成docker虚拟机)。
 
-```text
-假设你配置的域名为：sqlaudit.example.com
-前台地址：http://sqlaudit.example.com
-后台地址：http://sqlaudit.example.com/admin
-后台默认账户：admin
-后台默认账户密码：1234.com
-```
+## 后台地址以及账号密码
 
-**简单介绍**
------------
-**目的：**
+* 默认域名为：http://sqlaudit.example.com
+* 前台地址：http://sqlaudit.example.com
+* 后台地址：http://sqlaudit.example.com/admin
+* 后台默认账户：admin
+* 后台默认账户密码：1234.com
 
-实现上线数据库变更的流程化、规范化、自动化以及查询的统一管理
+## 部署
 
-**流程：**
-
-开发选择指定的环境，提交的工单(DDL或DML)，经DBA审核通过后，由开发自行处理/核对数据
-
-**工单：**
-```text
-* DDL工单：在`测试环境`进行提交，审核且执行完成后，开发自行扭转到`预发布环境`，同理，开发自行扭转到`生产环境`，即：_测试环境-->预发布环境-->生产环境_
-
-* DML工单：开发直接在`生产环境`进行提交，审核完成后，开发自行执行和核对数据
-```
-
-**数据查询：**
-```text
-**生产MySQL：**
-
-1.仅支持只读操作（select/desc/show等语法）
-
-2.默认limit 500，支持自定义limit N，当N大于1000时，重写为limit 1000
-
-3.为保证数据安全，不支持limit N offset N语法，该语法会被强制重写为：limit N
-
-
-**非生产MySQL：**
-
-1.支持读写操作（select/update/delete/insert/desc/show等语法）
-
-2.默认limit 500，支持自定义limit N，当N大于1000时，重写为limit 1000
-
-3.为保证数据安全，不支持limit N offset N语法，该语法会被强制重写为：limit N
-
-
-**MongoDB&Redis：**
-
-由于连接的都是slave，因此支持只读操作，同时请确保数据的安全
-```
-
-**部署**
----------
 **step1**：拉取docker镜像
 
 ```bash
-docker pull lazzyfu/sqlaudit
-或者（下面加速）：
 docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
 **step2**：启动容器
+
+执行`docker images`找出刚拉取的容器image id，假设为：0a2b9265372d
+
+启动容器（80端口为外部端口，8000为docker内部服务端口，8000端口不可改变）
 ```bash
-# 找出刚拉取的容器image id，假设为：0a2b9265372d
-docker images
-
-# 启动容器，8000端口不可变，80端口自定义即可
 docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
+```
 
-# 获取容器的id，并进入容器，假设为：a8ca385bc290
-docker ps -a
+登入容器，执行`docker ps -a`获取刚启动容器的id，假设为：a8ca385bc290
+```bash
 docker exec -it a8ca385bc290 /bin/bash
 ```
 
