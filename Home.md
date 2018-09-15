@@ -47,7 +47,7 @@ server_name sqlaudit.example.com;
 
 支持两种认证方式：
 
-1. 后台管理员自行创建授权账号登陆
+1. 后台管理员自行创建授权账号登陆（默认支持）
 
 2. 使用LDAP授权账号登陆
 
@@ -89,11 +89,11 @@ service mysql restart
 service redis restart
 
 # 启动uwsgi服务
-uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
+uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 
 # 启动asgi服务
 cd /data/web/AuditSQL
-nohup daphne -b 0.0.0.0 -p 8001 -v2 AuditSQL.asgi:application --access-log=/var/log/daphnei.log &
+nohup daphne -b 0.0.0.0 -p 8001 -v2 sqlaudit.asgi:application --access-log=/var/log/daphnei.log &
 
 # 启动nginx
 service nginx restart
@@ -105,30 +105,33 @@ service nginx restart
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
-记得更新下最新的代码，git pull哦
-
 最后：
+
 每次修改项目配置文件后，需重启如下服务，否则不生效
+
+# 执行`ps -ef |grep uwsgi`找出uwsgi的父id，然后kill掉，假设为：1322
 ```bash
-# 找出uwsgi的父id，然后kill掉，假设为：1322
-ps -ef |grep uwsgi
 kill -3 1322
-
-# 然后在启动uwsgi
-uwsgi --ini /etc/nginx/conf.d/AuditSQL_uwsgi.ini
-
-# 重启nginx
+uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 service nginx restart
 ```
 
 如何升级
 ---------
-cd /data/web/AuditSQL
+```bash
+cd /data/web/sqlaudit
 
+# 拉取最新的master代码
 git pull
 
+# 同步新的表结构
 python manage.py migrate
 
+# 同步新的html文件
 python manage.py collectstatic
 
-然后重启uwsgi, nginx, celeryd服务即可
+# 同步新的pip包
+pip install -r requirement.txt
+```
+
+最后，重启相关服务（uwsgi、nginx、celeryd）
