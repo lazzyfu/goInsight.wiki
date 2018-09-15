@@ -10,6 +10,10 @@
 * 后台默认账户：admin
 * 后台默认账户密码：1234.com
 
+```text
+内置mysql账号：root / 123.com
+```
+
 ## 部署
 
 **step1**：拉取docker镜像
