@@ -2,6 +2,7 @@
 - [2. 初始化环境](environment)
 - [3. 配置用户角色](userroles)
 - [4. 配置用户](users)
+- [5. 数据库主机配置](mysql)
 - [配置数据库集群](mysql-config)
 - [Inception配置](inception-config)
 - [推送域名配置](domain-name)
