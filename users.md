@@ -8,7 +8,7 @@ LDAP认证登陆的用户信息会自动同步到用户表里
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_config_1.png)
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_config_1.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_config_2.png)
 
 
 **配置**
