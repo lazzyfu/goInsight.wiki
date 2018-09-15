@@ -6,3 +6,10 @@
 
 系统默认了三个角色：`DBA、开发、Leader`，可以根据需求进行删除或重定义
 
+## 如下图
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_1.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_2.png)
+
+## 配置
