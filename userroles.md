@@ -6,10 +6,18 @@
 
 系统默认了三个角色：`DBA、开发、Leader`，可以根据需求进行删除或重定义
 
-## 如下图
+**如下图**
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_1.png)
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_2.png)
 
-## 配置
+**配置**
+
+**环境配置**：
+
+1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
+
+2. 依次选择：`用户管理` --> `角色` --> `增加 角色`
+
+
