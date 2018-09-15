@@ -4,7 +4,7 @@
 
 ## 如下图：
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/sys_config_1.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/sys_config_1.png)
 
 **配置**
 
