@@ -1,4 +1,5 @@
-- [部署/升级](Home)
+- [1. 部署/升级](Home)
+- [2. 初始化环境](environment)
 - [配置数据库集群](mysql-config)
 - [Inception配置](inception-config)
 - [推送域名配置](domain-name)
