@@ -105,9 +105,9 @@ service nginx restart
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
-访问：http://sqlaudit.example.com，看是否可以打开页面
+访问：`http://sqlaudit.example.com`，看是否可以打开页面
 
-访问：http://sqlaudit.example.com/admin，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
+访问：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 
 ## 调试
