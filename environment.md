@@ -39,6 +39,13 @@
 
 2. 依次选择：`数据库管理` --> `环境配置` --> `增加 环境配置`
 
+3. 执行如下命令，同步上面设置的`环境`
+```bash
+cd /data/web/sqlaudit
+python manage.py migrate
+python manage.py makemigrations
+```
+
 **环境验证**：
 
 登陆前台，可以看见如下图所示：
