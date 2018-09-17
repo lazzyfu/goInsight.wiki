@@ -15,7 +15,45 @@ Arguments: ["zongxxx@test.com",  "112xxx@qq.com"]
 如下图：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_3.png)
 
-若是由死锁，钉钉会自动推送
+邮件推送：
+
+```text
+业务主机：
+时间：2018年9月10日 14:22
+线程ID：1890
+事务运行时间：34s
+用户：root
+IP：
+库名：tt
+表名：pp11
+索引：PRIMARY
+锁定类型：RECORD
+锁定模式：X
+等待：w
+是否回滚： 否
+查询：
+delete from pp11 where id=3
+
+
+业务主机：
+时间：2018年9月10日 14:22
+线程ID：1892
+事务运行时间：25s
+用户：yops
+IP：
+库名：tt
+表名：pp11
+索引：PRIMARY
+锁定类型：RECORD
+锁定模式：X
+等待：w
+是否回滚： 是
+查询：
+
+delete from pp11 where id=2
+```
+
+钉钉推送：
 
 ```text
 【警告 ◕﹏◕，探测到新的死锁记录，探测时间：2018-08-13 19:03:25】
