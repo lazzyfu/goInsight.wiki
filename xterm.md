@@ -14,3 +14,8 @@ xterm使用xterm.js和paramiko实现的交互式shell功能，支持实时的输
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_4.png)
 
 同理，也可以绑定其他的，如：mongodb，`mongo --host 192.168.0.52 -port 27017`
+
+
+**授权使用**
+
+然后管理员用户登录后台，在`用户`，进入指定的用户详情，对用户进行绑定授权即可，该用户登录前台即可使用
