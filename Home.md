@@ -19,6 +19,8 @@
 **step1**：拉取docker镜像
 
 ```bash
+docker pull lazzyfu/sqlaudit
+或者：
 docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
