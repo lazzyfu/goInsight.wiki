@@ -7,3 +7,4 @@
 - [7. Inception配置](inception-config)
 - [8. 配置死锁监控](deadlock)
 - [9. 配置xterm](xterm)
+- [10. 配置查询limit](querylimit)
