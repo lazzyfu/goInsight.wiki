@@ -10,7 +10,7 @@ Interval: every 2 minutes
 Arguments: ["zongxxx@test.com",  "112xxx@qq.com"]
 ```
 
-`["zongxxx@test.com",  "112xxx@qq.com"]` 必须用双引号
+`["zongxxx@test.com",  "112xxx@qq.com"]`，表示死锁的收件人，此处必须用双引号（钉钉不需要配置，直接推送到群组里面了）
 
 如下图：
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_3.png)
