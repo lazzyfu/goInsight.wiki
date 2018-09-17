@@ -12,3 +12,5 @@
 1. 在sql语句查询时，未加limit限制，默认会限制输出limit 100
 
 2. 在sql查询时，加了limit 1000时，sql语句会被强制重写为：limit 200 
+
+3. 为保证数据安全，不支持limit N offset N语法，强制重写为：limit N
