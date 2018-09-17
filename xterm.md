@@ -9,6 +9,8 @@ xterm使用xterm.js和paramiko实现的交互式shell功能，支持实时的输
 
 2. 依次选择：`WEBSHELL` --> `Webshell` --> `增加 webshell` ，根据自己的需求进行修改或增加
 
+3. 最后，需要打开sshd服务，`service sshd start`
+
 **例如绑定redis**
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_4.png)
