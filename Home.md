@@ -114,6 +114,8 @@ nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 访问：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 
+下一步：请移步`初始化环境`
+
 ## 调试
 
 每次修改项目配置文件后，需重启如下服务，否则不生效
