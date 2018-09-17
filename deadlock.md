@@ -49,7 +49,6 @@ IP：
 等待：w
 是否回滚： 是
 查询：
-
 delete from pp11 where id=2
 ```
 
