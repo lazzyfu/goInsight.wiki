@@ -96,7 +96,7 @@ service redis restart
 uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 
 # 启动asgi服务
-cd /data/web/AuditSQL
+cd /data/web/sqlaudit
 nohup daphne -b 0.0.0.0 -p 8001 -v2 sqlaudit.asgi:application --access-log=/var/log/daphnei.log &
 
 # 启动nginx
