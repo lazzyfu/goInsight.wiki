@@ -45,6 +45,7 @@ cd /data/web/sqlaudit
 python manage.py migrate
 python manage.py makemigrations
 ```
+4. 重启uwsgi服务和nginx服务（请参考`安装部署`页面如何重启）
 
 **环境验证**：
 
