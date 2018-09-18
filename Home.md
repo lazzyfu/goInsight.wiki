@@ -138,6 +138,8 @@ cd /data/web/sqlaudit
 git pull
 
 # 同步新的表结构
+python manage.py makemigrations --merge
+
 python manage.py migrate
 
 # 同步新的html文件
