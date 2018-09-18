@@ -107,6 +107,9 @@ service nginx restart
 # 启动celery
 /etc/init.d/celeryd restart
 
+# 启动本地sshd服务
+service sshd start
+
 # 启动inception
 nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
