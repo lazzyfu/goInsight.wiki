@@ -42,8 +42,8 @@
 3. 执行如下命令，同步上面设置的`环境`
 ```bash
 cd /data/web/sqlaudit
+python manage.py makemigrations --merge
 python manage.py migrate
-python manage.py makemigrations
 ```
 4. 重启uwsgi服务和nginx服务（请参考`安装部署`页面如何重启）
 
