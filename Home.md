@@ -132,7 +132,7 @@ uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
 service nginx restart
 ```
 
-## 升级
+## 升级（修复bug、优化、增加新功能）
 
 ```bash
 cd /data/web/sqlaudit
@@ -140,15 +140,14 @@ cd /data/web/sqlaudit
 # 拉取最新的master代码
 git pull
 
-# 同步新的表结构
+# 同步新的表结构（有可能有新的表结构）
 python manage.py makemigrations --merge
-
 python manage.py migrate
 
-# 同步新的html文件
+# 同步新的html文件（有可能有新的html文件）
 python manage.py collectstatic
 
-# 同步新的pip包
+# 同步新的pip包（有可能有新的安装依赖包）
 pip install -r requirement.txt
 ```
 
