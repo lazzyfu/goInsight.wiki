@@ -148,7 +148,7 @@ python manage.py migrate
 python manage.py collectstatic
 
 # 同步新的pip包（有可能有新的安装依赖包）
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 最后，重启相关服务（uwsgi、nginx、celeryd）
