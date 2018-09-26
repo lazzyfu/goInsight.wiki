@@ -6,3 +6,31 @@
 
 ## 如何启用gh-ost
 
+1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
+
+2. 依次选择：`数据库管理` --> `系统配置` --> `启用gh-ost` ，根据自己的需求进行修改
+
+## gh-ost系统内置参数
+```bash
+--user=xxx
+--password=xxx
+--host=xxx
+--port=xxx
+--assume-master-host=xxx
+--database=xxx
+--table=xxx
+--alter=xxx
+--execute
+```
+
+内置参数是系统已经集成了的gh-ost的参数，不需要在后台进行再次配置，否则会报错
+
+## 配置gh-ost参数
+
+你可以绑定除了上述内置参数外的所有gh-ost可用的参数，绑定方式（使用`--`形式，如：`--allow-on-master`）：
+
+--allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table
+
+如图：
+
+
