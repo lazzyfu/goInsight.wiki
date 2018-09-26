@@ -39,7 +39,7 @@
 
 2. 依次选择：`数据库管理` --> `环境配置` --> `增加 环境配置`
 
-3. 执行如下命令，同步上面设置的`环境`
+3. 执行如下命令，同步上面设置的`环境`（因为使用了django的choice，因此此处必须执行，无论是新增或删除环境）
 ```bash
 cd /data/web/sqlaudit
 python manage.py makemigrations --merge
