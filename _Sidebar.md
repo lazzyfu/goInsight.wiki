@@ -8,3 +8,4 @@
 - [8. 配置死锁监控](deadlock)
 - [9. 配置xterm](xterm)
 - [10. 配置查询limit](querylimit)
+- [11. 配置gh-ost]
