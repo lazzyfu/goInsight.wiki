@@ -33,4 +33,5 @@
 
 如图：
 
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/ghost_config.png)
 
