@@ -4,7 +4,7 @@
 
 本系统集成了gh-ost操作，提供了更多的改表选择，对于超大表，解决了pt-osc带来的死锁问题
 
-## 如何启用gh-ost
+## 如何启用gh-ost（默认已启用）
 
 1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
 
