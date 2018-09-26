@@ -35,3 +35,11 @@
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/ghost_config.png)
 
+## gh-ost支持的功能
+
+1.支持暂停任务
+
+2.支持恢复任务
+
+3.支持终止任务
+
