@@ -140,15 +140,15 @@ cd /data/web/sqlaudit
 # 拉取最新的master代码
 git pull
 
+# 同步新的pip包（有可能有新的安装依赖包）
+pip install -r requirements.txt
+
 # 同步新的表结构（有可能有新的表结构）
 python manage.py makemigrations --merge
 python manage.py migrate
 
 # 同步新的html文件（有可能有新的html文件）
 python manage.py collectstatic
-
-# 同步新的pip包（有可能有新的安装依赖包）
-pip install -r requirements.txt
 ```
 
 最后，重启相关服务（uwsgi、nginx、celeryd）
