@@ -45,7 +45,11 @@
 
 ## 小技巧
 
-gh-ost使用hook，可以避免如下问题：https://github.com/github/gh-ost/issues/167
+gh-ost使用hook，可以避免唯一索引的问题：Is it possible to add a UNIQUE KEY?
+
+https://github.com/github/gh-ost/blob/master/doc/questions.md
+
+如果出现行数不匹配，就退出rename操作
 
 ```bash
 mkdir /tmp/hook
@@ -72,9 +76,11 @@ if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -ne $GH_OST_COPIED
   exit -1
 fi
 ```
+
+# 给执行权限
+chmod +x /tmp/hook/*
 ####################################
 
 在后台编辑gh-ost，增加如下参数：
-```bash
---allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table **--hooks-path=/tmp/hook --exact-rowcount**
-```
+
+**--hooks-path=/tmp/hook --exact-rowcount**
