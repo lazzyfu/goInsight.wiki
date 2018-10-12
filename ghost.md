@@ -47,21 +47,34 @@
 
 gh-ost使用hook，可以避免如下问题：https://github.com/github/gh-ost/issues/167
 
-vim /tmp/hook/gh-ost-on-row-copy-complete-hook
+```bash
+mkdir /tmp/hook
 
-chmod +x /tmp/hook/gh-ost-on-row-copy-complete-hook
+vim gh-ost-on-rowcount-complete-hook
+####################################
+#!/bin/bash
 
+echo "$(date '+%F %T') rowcount-complete schema:$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME before_row:$GH_OST_ESTIMATED_ROWS"
+echo "$GH_OST_ESTIMATED_ROWS" > /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt
+####################################
+
+vim gh-ost-on-row-copy-complete-hook
+####################################
 ```bash
 #!/bin/bash
+#!/bin/bash
+
 echo "时间: $(date '+%F %T') 库表: $GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME 预计总行数: $GH_OST_ESTIMATED_ROWS 拷贝总行数: $GH_OST_COPIED_ROWS"
 
-# 当预估修改行数大于实际修改行数时，退出执行
-if [[ $GH_OST_ESTIMATED_ROWS -gt $GH_OST_COPIED_ROWS ]];then
-   exit -2
+if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -ne $GH_OST_COPIED_ROWS ]];then
+  echo '拷贝总行数不匹配，修改失败，退出.'
+  sleep 5
+  exit -1
 fi
 ```
+####################################
 
-gh-ost增加如下参数：
+在后台编辑gh-ost，增加如下参数：
 ```bash
---allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table --hooks-path=/tmp/hook
+--allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table **--hooks-path=/tmp/hook --exact-rowcount**
 ```
