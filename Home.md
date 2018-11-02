@@ -94,29 +94,35 @@ service mysql restart
 # 启动redis
 service redis restart
 
-# 启动uwsgi服务
-uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
+# 启动supervisor服务
+# supervisor restart 重启服务
+# supervisor stop 关闭服务
+# supervisor start 启动服务
+supervisord -c /etc/supervisord.conf
 
-# 启动asgi服务
-cd /data/web/sqlaudit
-nohup daphne -b 0.0.0.0 -p 8001 -v2 sqlaudit.asgi:application --access-log=/var/log/daphnei.log &
+# 启动uwsgi服务
+supervisorctl start uwsgi 
+
+# 启动daphne服务
+supervisorctl start daphne
+
+# 启动inception服务
+supervisorctl start inception
 
 # 启动nginx
-service nginx restart
+service nginx start
 
 # 启动celery
-/etc/init.d/celeryd restart
+/etc/init.d/celeryd start
 
 # 启动本地sshd服务
+# 如果需要使用Xterm功能
 service sshd start
-
-# 启动inception
-nohup /opt/inception/bin/Inception --defaults-file=/etc/inception.cnf &
 ```
 
-访问：`http://sqlaudit.example.com`，看是否可以打开页面
+访问前台：`http://sqlaudit.example.com`，看是否可以打开页面
 
-访问：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
+访问后台：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 
 **下一步：请移步 [初始化环境](https://github.com/lazzyfu/AuditSQL/wiki/environment)**
