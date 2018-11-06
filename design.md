@@ -4,9 +4,10 @@
 
 **生成备份的规则：**
 
-由于pymysqlreplication无法解析binlog中的thread id或pymysql无法trace事务的GTID，因此不能实现精确的备份，导致备份的结果总是包含了其他的备份数据（但一定包含了回滚的数据），为了尽量保证备份的精确，做了如下调整：
+由于pymysqlreplication无法解析binlog中的thread id或pymysql无法trace事务的GTID，因此不能实现精确的备份，导致备份的结果可能包含了其他的备份数据（但一定包含了回滚的数据），为了尽量保证备份的精确，做了如下调整：
 
 ```text
+备份流程>>
 获取执行事务前的start_pos
 执行事务
 获取执行事务后的end_pos
