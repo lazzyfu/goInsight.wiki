@@ -8,17 +8,20 @@
 
 ```text
 备份流程>>
-获取执行事务前的start_pos
-执行事务
-获取执行事务后的end_pos
-获取执行事务SQL的database，命名为：only_schema
-获取执行事务SQL的table，命名为：only_table
-获取执行事务SQL的影响行数affected_row
+>获取执行事务前的start_pos
+>执行事务
+>获取执行事务后的end_pos
+>获取执行事务SQL的database，命名为：only_schema
+>获取执行事务SQL的table，命名为：only_table
+>获取执行事务SQL的影响行数affected_row
 
-使用pymysqlreplication查找备份：
-通过only_schema、only_table、start_pos、end_pos找出改范围的binlog，然后分别对数据按照GTID进行分组解析，匹配affected_row的数据，即为：回滚的SQL
+过滤规则>>
+>通过start_pos和end_pos定位包含该事务的binlog的范围
+>通过only_schema和only_table过滤该范围内的binlog的数据，找出该事务SQL修改表的数据
+>通过GTID进行分组
+>根据affected_row对GTID分组后的事务行进行匹配，找出符合的回滚SQL
 
-若是存在相同的，即生成的数据，按照GTID进行排序。恢复时，只需要人工简单核对下，即可人工回滚
+若是存在相同的，即生成的数据，按照GTID进行排序。恢复时，只需要人工简单核对下，即可手动回滚
 ```
 
 **回滚数据的存放：**
