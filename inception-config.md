@@ -1,5 +1,11 @@
 ### Inception配置
 
+由于Inception源码的闭源，因此会逐步替换掉Inception
+
+目前仍使用Inception作为语法检查，未使用到Inception的其他功能
+
+配置Inception：
+
 ***
 > Inception的默认安装位置：/opt/inception
 
@@ -7,25 +13,15 @@
 
 请务必按照自己业务需求，对inception的配置文件进行修改，然后重启inception服务
 
-当然，你也可以编辑settings.py文件，指定外部的inception
+vim settings.py
+
 ```python
 Inception配置
-# 直接使用本地的mysql作为备份主机
 INCEPTION_HOST = '127.0.0.1'
 INCEPTION_PORT = 6033
-INCEPTION_BACKUP_HOST = '127.0.0.1'
-INCEPTION_BACKUP_USER = 'root'
-INCEPTION_BACKUP_PASSWORD = '123.com'
-INCEPTION_BACKUP_PORT = 3306
 ```
 
-### 需知
-
-何时不生成备份
-* update ... join语法（貌似inception不支持此类语句）
-* DML语句修改数据超过2000行时（主要是避免inception拉取大量备份产生错误）
-
-### Inception推荐配置
+vim /etc/inception.cnf
 
 ```bash
 [inception]
