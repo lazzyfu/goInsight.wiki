@@ -1,15 +1,10 @@
-# 配置数据库主机
+## 配置数据库主机
 
 要实现数据库的审核和查询功能，必须在此处配置目标实例数据库
 
-```text
-注意：
-非生产环境，请统一选择：SQL审核（不要选择：数据查询，否则查询那里无法显示）
-```
-
 **前提**
 ```text
-1. /etc/init.d/celeryd服务必须已经启动
+1. celeryd服务必须已经启动
 2. 该系统到目标数据库网络必须是连通的
 ```
 
@@ -17,12 +12,12 @@
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_1.png)
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_config_2.png)
-
 **提示**
 ```text
-生产环境：需要定义2个实例，一个用途`审核`，一个用途`查询`。主要是考虑到生产业务安全，因此`查询`建议配置为：`审核`的从库
-非生产环境：不需要定义2个实例，`审核`也支持`查询`
+用途：
+- SQL审核：提供SQL的审核、执行
+- 查询_只读：提供查询授权，权限为只读(SELECT)
+- 查询_读写：提供查询授权，权限为读写(UPDATE/INSERT/DELETE/SELECT)
 ```
 
 **配置**
@@ -30,10 +25,12 @@
 
 2. 依次选择：`数据库管理` --> `数据库主机配置` --> `增加 数据库主机配置` ，根据自己的需求进行修改或增加
 
-3. 在目标主机上创建账户(Inception需要，权限根据inception定义即可)
+3. 在目标主机上创建账户
 ```sql
-create user 'yops'@'%' identified by '123.com';
-grant all privileges on *.* to 'yops'@'%';
+# 必须要有CREATE/ALTER/DROP/TRUNCATE/INSERT/UPDATE/DELETE/SELECT/SUPER/REPLICATION SLAVE/REPLICATION CLIENT权限
+# 阿里云的RDS只需要对账号授权为：读写权限即可
+create user 'sqlaudit'@'%' identified by '123.com';
+grant all privileges on *.* to 'sqlaudit'@'%';
 flush privileges;
 ```
 4. 配置采集任务，默认已配置（必须，系统会自动采集您刚才配置的实例的信息到表：sqlaudit_mysql_schemas）
