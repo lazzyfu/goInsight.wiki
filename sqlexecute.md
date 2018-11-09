@@ -1,7 +1,3 @@
-## 工单流程
-
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/lc_gongdan.png)
-
 ## SQL执行过程：
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/lc_zhixing.png)
