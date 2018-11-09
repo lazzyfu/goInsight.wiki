@@ -9,3 +9,4 @@
 - [9. 配置xterm](xterm)
 - [10. 配置查询limit](querylimit)
 - [11. 配置gh-ost](ghost)
+- [12. SQL执行备份](sqlexecute)
