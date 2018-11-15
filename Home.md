@@ -23,16 +23,20 @@ docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 
 #### 2. 启动docker容器
 启动容器：
+
+执行`docker images`找出刚拉取的容器`image id`，假设为：0a2b9265372d
+
 ```bash
-# 执行`docker images`找出刚拉取的容器`image id`，假设为：0a2b9265372d
 # 80端口为外部端口，可自行更改
 # 8000为docker内部服务端口，8000端口不可改变
 docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
 ```
 
 进入容器：
+
+执行`docker ps -a`获取刚启动容器的id，假设为：a8ca385bc290
+
 ```bash
-# 执行`docker ps -a`获取刚启动容器的id，假设为：a8ca385bc290
 docker exec -it a8ca385bc290 /bin/bash
 ```
 
