@@ -77,11 +77,26 @@ service nginx start
 # 如果需要使用Xterm功能
 service sshd start
 ```
-## 测试
+#### 5.测试
 访问前台：`http://sqlaudit.example.com`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 访问后台：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
+#### 6.更新最新代码
+```bash
+# 拉取代码并更新
+cd /data/web/sqlaudit
+git pull
+pip install -r requirements.txt
+python manage.py makemigrations --merge
+python manage.py migrate
+python manage.py collectstatic
+
+# 重启服务
+supervisorctl restart uwsgi 
+/etc/init.d/celery retart
+service nginx restart
+```
 
 ## 升级（修复bug、优化、增加新功能）
 
