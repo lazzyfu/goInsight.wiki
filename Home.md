@@ -3,16 +3,14 @@
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器(可以理解成docker虚拟机)。
 
 ## 后台地址以及账号密码
-
 * 默认域名为：http://sqlaudit.example.com
 * 前台地址：http://sqlaudit.example.com
 * 后台地址：http://sqlaudit.example.com/admin
 * 后台默认账户：admin
 * 后台默认账户密码：1234.com
+* docker内mysql账号：root / 123.com
+* 访问方式：mysql -uroot -p123.com -h127.0.0.1
 
-```text
-内置mysql账号：root / 123.com
-```
 
 ## 部署
 
