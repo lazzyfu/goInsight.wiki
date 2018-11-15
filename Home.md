@@ -77,13 +77,11 @@ service nginx start
 # 如果需要使用Xterm功能
 service sshd start
 ```
-
-访问前台：`http://sqlaudit.example.com`，看是否可以打开页面
+## 测试
+访问前台：`http://sqlaudit.example.com`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 访问后台：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
-
-**下一步：请移步 [初始化环境](https://github.com/lazzyfu/AuditSQL/wiki/environment)**
 
 ## 升级（修复bug、优化、增加新功能）
 
@@ -103,5 +101,3 @@ python manage.py migrate
 # 同步新的html文件（有可能有新的html文件）
 python manage.py collectstatic
 ```
-
-最后，重启相关服务（uwsgi、nginx、celeryd）
