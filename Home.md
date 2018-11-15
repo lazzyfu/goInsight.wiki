@@ -12,7 +12,7 @@
 
 
 ## 步骤
-#### 1. 拉取docker镜像
+#### 1.拉取docker镜像
 ```bash
 方法一： 直接拉取
 docker pull lazzyfu/sqlaudit
@@ -21,7 +21,7 @@ docker pull lazzyfu/sqlaudit
 docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
-#### 2. 启动docker容器
+#### 2.启动docker容器
 启动容器：
 
 执行`docker images`找出刚拉取的容器`image id`，假设为：0a2b9265372d
@@ -40,8 +40,7 @@ docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
 docker exec -it a8ca385bc290 /bin/bash
 ```
 
-**step3**：配置域名
-
+#### 3.配置域名
 将域名修改为自己自定义的域名
 
 ```bash
@@ -51,7 +50,7 @@ vim /etc/nginx/conf.d/nginx.conf
 server_name sqlaudit.example.com;
 ```
 
-**step4**：配置用户认证
+#### 4.配置用户认证
 
 支持两种认证方式：
 
@@ -87,7 +86,7 @@ AUTH_LDAP_USER_SEARCH = LDAPSearch("ou=people,dc=tt,dc=com", ldap.SCOPE_SUBTREE,
 AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName', 'mobile': 'mobile'}
 ```
 
-**step5**：依次启动服务
+#### 4.启动服务
 ```bash
 # 启动mysql服务
 chown -R mysql:mysql /var/lib/mysql
@@ -97,19 +96,12 @@ service mysql restart
 service redis restart
 
 # 启动supervisor服务
-# supervisor restart 重启服务
-# supervisor stop 关闭服务
-# supervisor start 启动服务
+# 重启uwsgi服务
+# supervisorctl restart uwsgi 
 supervisord -c /etc/supervisord.conf
 
-# 启动uwsgi服务
-supervisorctl start uwsgi 
-
-# 启动daphne服务
-supervisorctl start daphne
-
-# 启动inception服务
-supervisorctl start inception
+# 查看uwsgi/daphne/inception服务状态
+supervisorctl status
 
 # 启动nginx
 service nginx start
