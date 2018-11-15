@@ -1,4 +1,4 @@
-# 安装部署
+# 部署
 
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器(可以理解成docker虚拟机)。
 
@@ -11,26 +11,28 @@
 * 访问方式：mysql -uroot -p123.com -h127.0.0.1
 
 
-## 部署
-**step1**：拉取docker镜像
-
+## 步骤
+#### 1. 拉取docker镜像
 ```bash
+方法一： 直接拉取
 docker pull lazzyfu/sqlaudit
-或者：
+
+方法二： 国内源加速拉取
 docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
-**step2**：启动容器
-
-执行`docker images`找出刚拉取的容器image id，假设为：0a2b9265372d
-
-启动容器（80端口为外部端口，8000为docker内部服务端口，8000端口不可改变）
+#### 2. 启动docker容器
+启动容器：
 ```bash
+# 执行`docker images`找出刚拉取的容器`image id`，假设为：0a2b9265372d
+# 80端口为外部端口，可自行更改
+# 8000为docker内部服务端口，8000端口不可改变
 docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
 ```
 
-登入容器，执行`docker ps -a`获取刚启动容器的id，假设为：a8ca385bc290
+进入容器：
 ```bash
+# 执行`docker ps -a`获取刚启动容器的id，假设为：a8ca385bc290
 docker exec -it a8ca385bc290 /bin/bash
 ```
 
