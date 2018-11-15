@@ -6,14 +6,12 @@
 * 默认域名为：http://sqlaudit.example.com
 * 前台地址：http://sqlaudit.example.com
 * 后台地址：http://sqlaudit.example.com/admin
-* 后台默认账户：admin
-* 后台默认账户密码：1234.com
+* 后台默认账户和密码：admin / 1234.com
 * docker内mysql账号：root / 123.com
 * 访问方式：mysql -uroot -p123.com -h127.0.0.1
 
 
 ## 部署
-
 **step1**：拉取docker镜像
 
 ```bash
