@@ -1,4 +1,5 @@
-- [1. 部署/升级](Home)
+- [部署/升级](Home)
+- [配置LDPA认证](ldap_config)
 - [2. 初始化环境](environment)
 - [3. 配置用户角色](userroles)
 - [4. 配置用户](users)
