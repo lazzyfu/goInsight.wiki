@@ -121,17 +121,6 @@ service sshd start
 
 **下一步：请移步 [初始化环境](https://github.com/lazzyfu/AuditSQL/wiki/environment)**
 
-## 调试
-
-每次修改项目配置文件后，需重启如下服务，否则不生效
-
-执行`ps -ef |grep uwsgi`找出uwsgi的父id，然后kill掉，假设为：1322
-```bash
-kill -3 1322
-uwsgi --ini /etc/nginx/conf.d/sqlaudit_uwsgi.ini
-service nginx restart
-```
-
 ## 升级（修复bug、优化、增加新功能）
 
 ```bash
