@@ -20,10 +20,10 @@ _**每套环境均可绑定多套数据库实例**_
 3. 执行如下命令，同步上面设置的`环境`（因为使用了django的choice，因此此处必须执行，无论是新增或删除环境）
 ```bash
 cd /data/web/sqlaudit
-python manage.py makemigrations --merge
+python manage.py makemigrations
 python manage.py migrate
 ```
-4. 重启uwsgi服务和nginx服务（请参考`安装部署`页面如何重启）
+4. 重启uwsgi服务和nginx服务
 ```bash
 supervisorctl restart uwsgi
 service nginx restart
