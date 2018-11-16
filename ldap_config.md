@@ -68,4 +68,5 @@ AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'gi
 ```
 
 最后重启uwsgi服务：
+
 supervisorctl restart uwsgi
