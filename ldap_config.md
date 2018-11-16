@@ -16,7 +16,7 @@ TIPS：
 
 vim /data/web/sqlaudit/sqlaudit/settings.py
 
-##### 启用LDAP或windows域支持
+##### * 启用LDAP或windows域支持
 ```python
 # 取消'django_auth_ldap.backend.LDAPBackend'的注释
 # 取消注释后，如下：
@@ -24,40 +24,45 @@ AUTHENTICATION_BACKENDS = [
     'django_auth_ldap.backend.LDAPBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
-
-##### 如果你公司是openldap，请按照如下方式配置
-
-
-
-##### 如果你公司是windows域，请按照如下方式配置
-
-
 ```
 
+##### * 如果你公司是openldap，请按照如下方式配置
 ```python
-cd /data/web/sqlaudit/sqlaudit/
-vim 
-
-# 修改为自己公司的ldap服务器地址
-# 取消'django_auth_ldap.backend.LDAPBackend'的注释
-# Enable ldap backend support
-AUTHENTICATION_BACKENDS = [
-    'django_auth_ldap.backend.LDAPBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
-
-# LDAP配置
-# 根据公司的ldap进行配置
+# 指定LDAP服务器的地址
 AUTH_LDAP_SERVER_URI = "ldap://ldap.tt.com:389"
 AUTH_LDAP_ALWAYS_UPDATE_USER = True
-# uid为用户名，password为该用户的密码
-AUTH_LDAP_BIND_DN = "uid=devops,cn=users,cn=accounts,dc=test,dc=com"
+# 指定LDAP认证的用户
+# 请指定该用户的绝对路径
+AUTH_LDAP_BIND_DN = "cn=devops,cn=users,cn=accounts,dc=test,dc=com"
+# 指定LDAP认证的用户的密码
 AUTH_LDAP_BIND_PASSWORD = "123.com"
-AUTH_LDAP_USER_SEARCH = LDAPSearch("ou=people,dc=tt,dc=com", ldap.SCOPE_SUBTREE, "(uid=%(user)s)")
+# 指定LDAP搜索用户的范围，前台登陆的用户必须在该范围内，才能登陆
+AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=users,cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBTREE, "(uid=%(user)s)")
+# 配置字段映射
+# {key:value}，
+# key：Django内置字段，不要修改
+# value：LDAP用户字段，按照实际进行修改
+AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'givenName', 'mobile': 'mobile'}
+```
 
-# 下面字段必须存在，管理字段可自定义
-# key:value key:django字段，value：LDAP字段
-# username：用户名，email：邮箱地址，displayname：中文名或昵称
-# 按照自己公司的LDAP配置字段进行修改映射
-AUTH_LDAP_USER_ATTR_MAP = {"username": "username", 'email': 'mail', "displayname": 'givenName', 'mobile': 'mobile'}
+
+##### * 如果你公司是windows域，请按照如下方式配置
+```python
+# 指定LDAP服务器的地址
+AUTH_LDAP_SERVER_URI = "ldap://ldap.tt.com:389"
+AUTH_LDAP_ALWAYS_UPDATE_USER = True
+# 指定LDAP认证的用户
+# 请指定该用户的绝对路径
+AUTH_LDAP_BIND_DN = "cn=devops,cn=users,cn=accounts,dc=test,dc=com"
+# 指定LDAP认证的用户的密码
+AUTH_LDAP_BIND_PASSWORD = "123.com"
+# 指定LDAP搜索用户的范围，前台登陆的用户必须在该范围内，才能登陆
+AUTH_LDAP_USER_SEARCH = LDAPSearch("cn=users,cn=accounts,dc=test,dc=com", ldap.SCOPE_SUBTREE, "(sAMAccountName=%(user)s)")
+# 配置字段映射
+# {key:value}，
+# key：Django内置字段，不要修改
+# value：LDAP用户字段，按照实际进行修改
+# mobile：钉钉推送可以直接@该用户
+# email：邮件推送使用
+AUTH_LDAP_USER_ATTR_MAP = {"username": "cn", 'email': 'mail', "displayname": 'givenName', 'mobile': 'mobile'}
 ```
