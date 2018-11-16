@@ -12,13 +12,13 @@ SQL工单审核权限：工单审核权限，一般分配给Leader
 
 SQL工单执行权限：工单的执行权限，一般分配至DBA
 
-
+#### * 截图
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_1.png)
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_roles_config_2.png)
 
-**配置**
+#### 配置
 
 1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
 
