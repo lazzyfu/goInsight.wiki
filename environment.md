@@ -17,12 +17,16 @@ _**每套环境均可绑定多套数据库实例**_
 
 2. 依次选择：`数据库管理` --> `环境配置` --> `增加 环境配置`
 
-3. 执行如下命令，同步上面设置的`环境`（因为使用了django的choice，因此此处必须执行，无论是新增或删除环境）
+3. 执行如下命令，同步上面设置的`环境`（
+   
+   **由于支持动态配置环境，因此无论是新增或删除环境，都必须要执行如下命令，进行绑定，否则不生效**
+
 ```bash
 cd /data/web/sqlaudit
 python manage.py makemigrations
 python manage.py migrate
 ```
+
 4. 重启uwsgi服务和nginx服务
 ```bash
 supervisorctl restart uwsgi
