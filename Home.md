@@ -50,18 +50,17 @@ vim /etc/nginx/conf.d/nginx.conf
 server_name sqlaudit.example.com;
 ```
 
-#### 4.启动服务
+#### 4.启动服务(按顺序启动)
 ```bash
 # 启动mysql服务
 chown -R mysql:mysql /var/lib/mysql
 service mysql restart
 
 # 启动redis
-service redis restart
+service redis start
 
 # 启动supervisor服务
 # 重启uwsgi服务
-# supervisorctl restart uwsgi 
 supervisord -c /etc/supervisord.conf
 
 # 查看uwsgi/daphne/inception服务状态
@@ -82,7 +81,7 @@ service sshd start
 
 访问后台：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
-#### 6.更新最新代码
+#### 6.更新到最新代码
 ```bash
 # 拉取代码并更新
 cd /data/web/sqlaudit
