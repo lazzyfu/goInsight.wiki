@@ -14,11 +14,7 @@
 ## 步骤
 #### 1.拉取docker镜像
 ```bash
-方法一： 直接拉取
 docker pull lazzyfu/sqlaudit
-
-方法二： 国内源加速拉取
-docker pull registry.docker-cn.com/lazzyfu/sqlaudit:latest
 ```
 
 #### 2.启动docker容器
