@@ -89,6 +89,6 @@ python manage.py collectstatic
 
 # 重启服务
 supervisorctl restart uwsgi 
-/etc/init.d/celery retart
+/etc/init.d/celery restart
 service nginx restart
 ```
