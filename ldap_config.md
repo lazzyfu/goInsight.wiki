@@ -9,10 +9,10 @@ TIPS：
 
 修改密码功能，只对后台创建的账户有效，不支持LDAP或windows域的方式
 
-#### 1. 后台创建账户
+#### 方式一. 后台创建账户
 使用admin / 1234.com登陆后台，手动创建用户即可，创建完用户后，该用户登陆后，可自行修改密码
 
-#### 2. 配置LDAP或windows域
+#### 方式二. 配置LDAP或windows域
 
 vim /data/web/sqlaudit/sqlaudit/settings.py
 
@@ -26,7 +26,17 @@ AUTHENTICATION_BACKENDS = [
 ]
 ```
 
+
+假设贵公司的活动目录或者LDAP结构如下：
+- DC=test,DC=com
+  - CN=accounts
+    - CN=users
+      - CN=devops
+      - CN=zhangshan
+      - CN=lisi
+
 ##### * 如果你公司是openldap，请按照如下方式配置
+
 ```python
 # 指定LDAP服务器的地址
 AUTH_LDAP_SERVER_URI = "ldap://ldap.tt.com:389"
