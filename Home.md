@@ -25,7 +25,7 @@ docker pull lazzyfu/sqlaudit
 ```bash
 # 80端口为外部端口，可自行更改
 # 8000为docker内部服务端口，8000端口不可改变
-docker run -itd -p 80:8000 --name=sqlaudit 0a2b9265372d /bin/bash
+docker run -itd -p 80:8000  -e PYTHONIOENCODING=utf-8  -e LC_ALL='en_US.UTF-8' --name=sqlaudit 0a2b9265372d /bin/bash
 ```
 
 进入容器：
