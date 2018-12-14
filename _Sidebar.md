@@ -1,6 +1,6 @@
 - [部署/升级](Home)
 - [配置LDPA认证](ldap_config)
-- [初始化环境](environment)
+- [配置工单环境](environment)
 - [用户角色配置](userroles)
 - [配置用户](users)
 - [配置数据库实例](mysql)
