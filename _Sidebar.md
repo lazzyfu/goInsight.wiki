@@ -7,7 +7,7 @@
 - [系统配置](sysconfig)
 - [Inception配置](inception-config)
 - [配置xterm](xterm)
-- [配置查询limit](querylimit)
+- [配置查询](querylimit)
 - [配置gh-ost](ghost)
 - [SQL执行备份](sqlexecute)
 - [升级](upgrade)
