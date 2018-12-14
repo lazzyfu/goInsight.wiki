@@ -56,7 +56,7 @@ service mysql restart
 service redis start
 
 # 启动supervisor服务
-# 重启uwsgi服务
+# 会自动启动uwsgi、daphne、inception服务
 supervisord -c /etc/supervisord.conf
 
 # 查看uwsgi/daphne/inception服务状态
