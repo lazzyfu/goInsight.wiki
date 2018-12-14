@@ -27,3 +27,5 @@ _**每套环境均可绑定多套数据库实例**_
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_envi_config_2.png)
 
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_envi_config_3.png)
+
