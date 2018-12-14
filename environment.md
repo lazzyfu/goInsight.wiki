@@ -4,12 +4,15 @@
 
 _**每套环境均可绑定多套数据库实例**_
 
-## 假如有三个环境（也可以是2个、4个等多个环境）
+## 假如您业务有三套环境（也可以是2个、4个等多个环境）
+
+默认：
 
 - 测试环境
 - 预发布环境
 - 生产环境
 
+当然，你可以删除，重新添加
 
 ## 环境配置
 
@@ -17,24 +20,10 @@ _**每套环境均可绑定多套数据库实例**_
 
 2. 依次选择：`数据库管理` --> `环境配置` --> `增加 环境配置`
 
-3. 执行如下命令，同步上面设置的`环境`（
-   
-   **由于支持动态配置环境，因此无论是新增或删除环境，都必须要执行如下命令，进行绑定，否则不生效**
+  
+如图：
 
-```bash
-cd /data/web/sqlaudit
-python manage.py makemigrations
-python manage.py migrate
-```
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_envi_config_1.png)
 
-4. 重启uwsgi服务和nginx服务
-```bash
-supervisorctl restart uwsgi
-service nginx restart
-```
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_envi_config_2.png)
 
-## 环境验证
-
-登陆前台，可以看见如下图所示：
-
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/db_envi_config_3.png)
