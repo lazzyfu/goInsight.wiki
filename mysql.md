@@ -1,6 +1,6 @@
 ## 配置数据库主机
 
-要实现数据库的审核和查询功能，必须在此处配置目标实例数据库
+要实现数据库的审核和查询功能，需要在后台配置目标数据库的账号信息
 
 **前提**
 ```text
@@ -38,6 +38,7 @@ create user 'sqlaudit'@'%' identified by '123.com';
 grant all privileges on *.* to 'sqlaudit'@'%';
 flush privileges;
 ```
+
 4. 配置采集任务，默认已配置，已启用
 ```sql
 位置：进入后台，PERIODIC TASKS -> Periodic tasks
