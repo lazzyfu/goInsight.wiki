@@ -6,7 +6,6 @@
 - [配置数据库实例](mysql)
 - [系统配置](sysconfig)
 - [Inception配置](inception-config)
-- [配置死锁监控](deadlock)
 - [配置xterm](xterm)
 - [配置查询limit](querylimit)
 - [配置gh-ost](ghost)
