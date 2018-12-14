@@ -1,3 +1,11 @@
+首先需要在MySQL配置里面添加类型为：「查询_只读」或者「查询_读写」的主机
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rules.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rule_group_1.png)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rule_group_2.png)
+
 # 自定义mysql查询limit支持
 
 1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
