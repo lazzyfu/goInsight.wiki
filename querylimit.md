@@ -29,6 +29,8 @@ MySQL查询提供了线上环境的查询功能，可以给指定的开发分配
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rule_group_2.png)
 
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/query-1.png)
+
 # 自定义mysql查询limit支持
 
 1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
