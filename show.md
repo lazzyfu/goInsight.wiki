@@ -39,6 +39,3 @@
 
 **Xterm页面：**
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/webshell.png)
-
-**查看表结构和索引：**
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/table.png)
