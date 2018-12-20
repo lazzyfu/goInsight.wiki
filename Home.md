@@ -83,7 +83,7 @@ service sshd start
 cd /data/web/sqlaudit
 git pull
 pip install -r requirements.txt
-python manage.py makemigrations --merge
+python manage.py makemigrations
 python manage.py migrate
 python manage.py collectstatic
 
