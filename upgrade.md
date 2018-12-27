@@ -10,9 +10,12 @@ git pull
 pip install -r requirements.txt
 
 # 同步新的表结构（有可能有新的表结构）
-python manage.py makemigrations --merge
 python manage.py migrate
 
 # 同步新的html文件（有可能有新的html文件）
 python manage.py collectstatic
+
+# 重启uwsgi和celery服务
+supervisorctl restart uwsgi
+/etc/init.d/celery restart
 ```
