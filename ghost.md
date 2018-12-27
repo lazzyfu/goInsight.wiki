@@ -47,6 +47,11 @@
 
 gh-ost使用hook，可以避免唯一索引的问题：Is it possible to add a UNIQUE KEY?
 
+配置参数：
+```bash
+--allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table  -exact-rowcount --concurrent-rowcount=false --hooks-path=/tmp/hook
+```
+
 https://github.com/github/gh-ost/blob/master/doc/questions.md
 
 如果出现行数不匹配，就退出rename操作
@@ -70,7 +75,7 @@ vim gh-ost-on-row-copy-complete-hook
 
 echo "时间: $(date '+%F %T') 库表: $GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME 预计总行数: $GH_OST_ESTIMATED_ROWS 拷贝总行数: $GH_OST_COPIED_ROWS"
 
-if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -ne $GH_OST_COPIED_ROWS ]];then
+if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -gt $GH_OST_COPIED_ROWS ]];then
   echo '拷贝总行数不匹配，修改失败，退出.'
   sleep 5
   exit -1
