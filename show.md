@@ -4,7 +4,7 @@
 
 **个人详情页面：**
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/profile.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/dev/media/png/profile.png)
 
 **上线版本页面：**
 
