@@ -17,5 +17,5 @@ python manage.py collectstatic
 
 # 重启uwsgi和celery服务
 supervisorctl restart uwsgi
-/etc/init.d/celery restart
+/etc/init.d/celeryd restart
 ```
