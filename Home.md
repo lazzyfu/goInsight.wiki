@@ -73,6 +73,9 @@ service nginx start
 service sshd start
 ```
 #### 5.测试
+
+请检查宿主机是否有iptables限制
+
 访问前台：`http://sqlaudit.example.com`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
 
 访问后台：`http://sqlaudit.example.com/admin`，输入：用户名：`admin`，密码：`1234.com` 看是否可以登录
