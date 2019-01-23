@@ -11,16 +11,17 @@
 2. 依次选择：`数据库管理` --> `系统配置` --> `启用gh-ost` ，根据自己的需求进行修改
 
 ## gh-ost系统内置参数
-```bash
---user=xxx
---password=xxx
---host=xxx
---port=xxx
---assume-master-host=xxx
---database=xxx
---table=xxx
---alter=xxx
---execute
+```python
+# 非阿里云rds
+ghost_cmd = f"gh-ost {user_args} " \
+   f"--user={self.user} --password=\"{self.password}\" --host={self.host} --port={self.port} " \
+   f"--database=\"{self.database}\" --table=\"{table}\" --alter=\"{value}\" --execute"
+
+# 阿里云rds
+ghost_cmd = f"gh-ost {user_args} " \
+   f"--user={self.user} --password=\"{self.password}\" --host={self.host} --port={self.port} " \
+   f"--assume-master-host={self.host}:{self.port} --aliyun-rds " \
+   f"--database=\"{self.database}\" --table=\"{table}\" --alter=\"{value}\" --execute"
 ```
 
 内置参数是系统已经集成了的gh-ost的参数，不需要在后台进行再次配置，否则会报错
@@ -49,7 +50,7 @@ gh-ost使用hook，可以避免唯一索引的问题：Is it possible to add a U
 
 配置参数：
 ```bash
---allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table  -exact-rowcount --concurrent-rowcount=false --hooks-path=/tmp/hook
+--allow-on-master --assume-rbr --initially-drop-ghost-table --initially-drop-old-table  -exact-rowcount --concurrent-rowcount=false --hooks-path=/tmp/hook
 ```
 
 https://github.com/github/gh-ost/blob/master/doc/questions.md
