@@ -2,8 +2,9 @@
 
 为了便于大家的使用，减去安装部署，调试的工作量，我已经将其打包成了一个docker容器(可以理解成docker虚拟机)。
 
-当然你也可以手动部署：
-请参考：https://github.com/lazzyfu/AuditSQL/blob/master/deploy/install.txt
+**当然你也可以手动部署**
+
+手动部署请参考：https://github.com/lazzyfu/AuditSQL/blob/master/deploy/install.txt
 
 ## 后台地址以及账号密码
 * 默认域名为：http://sqlaudit.example.com
