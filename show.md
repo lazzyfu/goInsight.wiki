@@ -2,6 +2,10 @@
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/login.png)
 
+**数据字典**
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/dbdict.png)
+
 **个人详情页面：**
 
 ![](https://github.com/lazzyfu/AuditSQL/blob/dev/media/png/profile.png)
