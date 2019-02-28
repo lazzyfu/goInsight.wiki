@@ -38,6 +38,9 @@
 **DML工单执行过程(模拟锁请求)：**
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/dml_wait.png)
 
+**SOAR分析**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/soar.png)
+
 **查询页面：**
 ![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/query.png)
 
