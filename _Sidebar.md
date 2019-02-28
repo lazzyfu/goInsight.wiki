@@ -9,5 +9,6 @@
 - [配置xterm](xterm)
 - [配置查询](querylimit)
 - [配置gh-ost](ghost)
+- [配置小米SOAR](soar)
 - [SQL执行备份](sqlexecute)
 - [升级](upgrade)
