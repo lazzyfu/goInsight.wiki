@@ -1,6 +1,6 @@
 **仪表盘**
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/dash.png)
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/dash.jpg)
 
 **提交工单**
 
