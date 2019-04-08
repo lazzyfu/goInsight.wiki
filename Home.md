@@ -1,5 +1,4 @@
-# 部署
-
+## 部署
 部署请参考：
 
 https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.txt
@@ -11,6 +10,16 @@ https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.txt
   - admin / 1234.com (后台管理账号)
   - zhangsan / 1234.com
   - lisi / 1234.com
+
+## 修改配置
+部署完成后，修改配置文件：/data/web/opsql/config/config.py
+
+该配置文件config.py存放了整个系统的初始化配置
+
+包括redis、mysql、soar、ldap等等，因此不需要再修改settings.py文件
+
+请务必按照自己的需求修改即可，修改完成后，请务必重启uwsgi服务
+
 
 ## 升级
 ```bash
