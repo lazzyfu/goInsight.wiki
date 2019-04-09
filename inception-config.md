@@ -1,8 +1,20 @@
-## Inception配置
+## Inception安装
 用于语法检查，请自行安装inception，该软件包在documents/inception-master.zip
 
 由于Inception源码的闭源，因此会逐步替换掉Inception。但目前仍使用Inception作为语法检查，未使用到Inception的其他功能
 
+```bash
+# 最好选择centos6系统
+yum install gcc gcc-c++ cmake bison openssl-devel ncurses-devel –y
+unzip inception-master.zip
+cd inception-master
+./inception_build.sh debug [Xcode]
+
+# 启动
+Inception --defaults-file=/etc/inception.cnf &
+```
+
+## Inception配置
 vim /data/web/opsql/config/config.py
 
 ```python
@@ -14,7 +26,9 @@ INCEPTION = {
 }
 ```
 
-推荐的Inception配置
+**推荐的Inception配置**
+
+vim /etc/inception.cnf
 ```txt
 # 推荐的inception配置：
 [inception]
