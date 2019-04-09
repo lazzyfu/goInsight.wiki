@@ -1,6 +1,6 @@
 - [部署/升级](Home)
 - [配置LDPA认证](ldap_config)
-- [配置工单环境](environment)
+- [系统环境配置](environment)
 - [用户角色配置](userroles)
 - [配置远程RDS](mysql)
 - [系统配置](sysconfig)
@@ -8,4 +8,4 @@
 - [配置gh-ost](ghost)
 - [配置小米SOAR](soar)
 - [SQL执行备份](sqlexecute)
-- [配置查询](querylimit)
+- [配置查询功能](querylimit)
