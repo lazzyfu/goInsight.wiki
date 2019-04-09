@@ -1,61 +1,45 @@
-# 配置gh-ost
+## 配置gh-ost
 
 [gh-ost官方地址](https://github.com/github/gh-ost)：https://github.com/github/gh-ost
 
 本系统集成了gh-ost操作，提供了更多的改表选择，对于超大表，解决了pt-osc带来的死锁问题
 
-## 如何启用gh-ost（默认已启用）
+vim /data/web/opsql/config/config.py
 
-1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
-
-2. 依次选择：`数据库管理` --> `系统配置` --> `启用gh-ost` ，根据自己的需求进行修改
-
-## gh-ost系统内置参数
 ```python
-# 非阿里云rds
-ghost_cmd = f"gh-ost {user_args} " \
-   f"--user={self.user} --password=\"{self.password}\" --host={self.host} --port={self.port} " \
-   f"--database=\"{self.database}\" --table=\"{table}\" --alter=\"{value}\" --execute"
-
-# 阿里云rds
-ghost_cmd = f"gh-ost {user_args} " \
-   f"--user={self.user} --password=\"{self.password}\" --host={self.host} --port={self.port} " \
-   f"--assume-master-host={self.host}:{self.port} --aliyun-rds " \
-   f"--database=\"{self.database}\" --table=\"{table}\" --alter=\"{value}\" --execute"
+# ALTER操作
+# 是否启用Gh-ost工具改表，github地址：https://github.com/github/gh-ost
+# Gh-ost工具对MySQL的ALTER操作有效
+GHOST_TOOL = {
+    'enable': True,
+    # 每个参数后面必须跟上空格
+    'arguments': "--allow-on-master --assume-rbr  "
+                 "--initially-drop-ghost-table "
+                 "--initially-drop-old-table  "
+                 "-exact-rowcount "
+                 "--approve-renamed-columns "
+                 "--concurrent-rowcount=false "
+                 "--hooks-path=/tmp/hook "
+}
 ```
 
-内置参数是系统已经集成了的gh-ost的参数，不需要在后台进行再次配置，否则会报错
-
-## 配置gh-ost参数
-
-你可以绑定除了上述内置参数外的所有gh-ost可用的参数，绑定方式（使用`--`形式，如：`--allow-on-master`）：
-
---allow-on-master --assume-rbr --aliyun-rds --initially-drop-ghost-table --initially-drop-old-table
-
-如图：
-
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/ghost_config.png)
+**注意**
+阿里云RDS和非阿里云RDS传递的参数不同，阿里云RDS额外传递了参数--aliyun-rd --assume-master-host
 
 ## gh-ost支持的功能
-
-1.支持暂停任务
-
-2.支持恢复任务
-
-3.支持终止任务
+- 支持暂停任务
+- 支持恢复任务
+- 支持终止任务
 
 ## 小技巧
 
 gh-ost使用hook，可以避免唯一索引的问题：Is it possible to add a UNIQUE KEY?
 
-配置参数：
-```bash
---allow-on-master --assume-rbr --initially-drop-ghost-table --initially-drop-old-table  -exact-rowcount --concurrent-rowcount=false --hooks-path=/tmp/hook
-```
+需要配合使用的gh-ost参数：--exact-rowcount --concurrent-rowcount=false --hooks-path=/tmp/hook
 
 https://github.com/github/gh-ost/blob/master/doc/questions.md
 
-如果出现行数不匹配，就退出rename操作
+如果出现修改前后行数不匹配，就退出cut-over操作
 
 ```bash
 mkdir /tmp/hook
@@ -83,13 +67,8 @@ if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -gt $GH_OST_COPIED
 fi
 ```
 
-# 给执行权限
+# 赋予执行权限
 chmod +x /tmp/hook/*
-####################################
-
-在后台编辑gh-ost，增加如下参数：
-
-**--hooks-path=/tmp/hook --exact-rowcount**
 
 例如：加非法的唯一索引的gh-ost执行输出：
 ```text
