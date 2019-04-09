@@ -8,8 +8,6 @@ https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.md
 * 后台地址：http://sqlaudit.example.com/admin
 * 系统自带的默认用户账号（密码在后台请自行更改即可）：
   - admin / 1234.com (后台管理账号)
-  - zhangsan / 1234.com
-  - lisi / 1234.com
 
 ## 修改配置
 部署完成后，修改配置文件：/data/web/opsql/config/config.py
