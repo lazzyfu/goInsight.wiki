@@ -5,7 +5,6 @@
 - [配置远程RDS](mysql)
 - [系统配置](sysconfig)
 - [Inception配置](inception-config)
-- [配置xterm](xterm)
 - [配置查询](querylimit)
 - [配置gh-ost](ghost)
 - [配置小米SOAR](soar)
