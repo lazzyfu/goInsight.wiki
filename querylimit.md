@@ -1,49 +1,76 @@
-MySQL查询提供了线上环境的查询功能，可以给指定的开发分配不同的库表权限
+MySQL查询提供了数据库的查询(只读)功能，可以给指定的开发分配不同的库表权限
 
-### 支持的权限级别：
-表级：查询权限可以控制到每个数据库实例的表级
+**解决的痛点**
+- 批量开发者查询权限的管理和维护
+- 批量RDS数据库库表的查询
+  
+**权限级别**
+- 表级别
+- 列级别
 
-### 实现原理：
-系统会自动为每个系统后台存在的用户在本地数据库（django setting.py里面配置的MySQL）创建相应的mysql账号，并设置一个复杂的密码。同时系统会为后台配置为「查询」的MySQL主机自动生成表级的规则链，比如表a1a，链名为：测试202-aa-a1a
+**实现原理拓扑图**
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/querymap.jpg)
 
-### 为用户配置规则组：
-通过创建规则组，将用户绑定到不通的规则组，即可实现用户对不同表的查询权限。后台管理员登陆后台，在规则组进行配置即可。
 
-每一个规则链都会生成对应的表级权限，对应的语句分别为：
-```bash
-当规则移入时，生成：grant语句
-grant select on table $db.$table to $user;
-当规则移除时，生成：revoke语句
-revoke select on table $db.$table from $user;
-```
+**安全**
 
-### 为什么没有基于列实现权限控制：
-这个是可以的，但是列的授权，每一个字段都会生成一条grant语句，将会导致授权期间数据库锁定，成本较高。一般来说核心列公司程序都会进行脱敏。
+1.本地不存储任何数据，只存储表结构
 
-### 配置：
-首先需要在MySQL配置里面添加类型为：「查询_只读」或者「查询_读写」的主机
+2.权限验证通过后，才去远程数据库查询数据
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rules.png)
+3.只读操作
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rule_group_1.png)
+**审计**
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/mysql_rule_group_2.png)
+系统会自动记录每个用户执行的SQL语句
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/query-1.png)
+**数据采集**
 
-# 自定义mysql查询limit支持
+每小时触发定时任务自动采集后台配置的数据库（查询_只读），一般为从库。采集所有的库和表结构信息和本地数据库存储的做MD5校验
 
-1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
+**规则**
 
-2. 依次选择：`数据库管理` --> `系统配置` --> `查询limit限制` 
-```text
-将值进行修改：default=100,max=200
-只修改100和200部分，其他保持不变（系统使用）
+1.如果是新库，同步库结构，并创建2个用户。分别以n_和s_开头，表示：普通用户和管理员
+
+2.远程新增表，本地创建表结构。同时检查库表黑名单，匹配限制规则，生成相应的授权（应用到普通用户）
+
+3.远程字段变更，本地删除相应的表结构。同时检查库表黑名单，匹配限制规则，生成相应的授权（应用到普通用户）
+
+**权限控制流程**
+step1: 用户执行SQL
+
+step2: 检查当前用户所属的数据库的用户组，获取映射的用户n_user1
+
+step3: 检查当前用户是否关联业务组（比如：发票组）
+
+  - 关联：检查当前业务组内定义的表（比如：b_invoice）是否在SQL语句中
+
+    - 在：映射为当前业务组指定的映射用户（s_user1）进行查询
+
+    - 不在：使用用户n_user1进行查询
+
+**测试方法**
+
+1. 检查库表结构是否定时同步，包括新增、变更的表或字段
+
+2.后台切换用户组，看前台查询是否受到权限限制
+
+
+## 配置查询limit
+用于改写并限制查询的limit
+
+```python
+# 查询限制
+QUERY_LIMIT = {
+    'enable': True,
+    'default_limit': 100,
+    'max_limit': 200
+}
 ```
 
 **说明**
-1. 在sql语句查询时，未加limit限制，默认会限制输出limit 100
+1. 在执行查询语句时，未加limit限制，默认会限制输出limit 100
 
-2. 在sql查询时，加了limit 1000时，sql语句会被强制重写为：limit 200 
+2. 在执行查询语句时，加了limit 1000时，sql语句会被强制重写为：limit 200 
 
 3. 为保证数据安全，不支持limit N offset N语法，强制重写为：limit N
