@@ -1,29 +1,22 @@
-### Inception配置
+## Inception配置
+用于语法检查，请自行安装inception，该软件包在documents/inception-master.zip
 
-由于Inception源码的闭源，因此会逐步替换掉Inception
+由于Inception源码的闭源，因此会逐步替换掉Inception。但目前仍使用Inception作为语法检查，未使用到Inception的其他功能
 
-目前仍使用Inception作为语法检查，未使用到Inception的其他功能
-
-配置Inception：
-
-***
-> Inception的默认安装位置：/opt/inception
-
-> Inception配置文件位置：/etc/inception.cnf
-
-请务必按照自己业务需求，对inception的配置文件进行修改，然后重启inception服务
-
-vim settings.py
+vim /data/web/opsql/config/config.py
 
 ```python
-Inception配置
-INCEPTION_HOST = '127.0.0.1'
-INCEPTION_PORT = 6033
+# 配置Inception
+# 用于语法检查
+INCEPTION = {
+    'inception_host': '10.10.1.202',
+    'inception_port': 6033
+}
 ```
 
-vim /etc/inception.cnf
-
-```bash
+推荐的Inception配置
+```txt
+# 推荐的inception配置：
 [inception]
 general_log=1
 general_log_file=/opt/inception/inception.log
