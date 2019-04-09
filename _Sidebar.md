@@ -2,7 +2,7 @@
 - [配置LDPA认证](ldap_config)
 - [配置工单环境](environment)
 - [用户角色配置](userroles)
-- [配置数据库实例](mysql)
+- [配置远程RDS](mysql)
 - [系统配置](sysconfig)
 - [Inception配置](inception-config)
 - [配置xterm](xterm)
