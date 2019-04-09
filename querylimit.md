@@ -9,7 +9,8 @@ MySQL查询提供了数据库的查询(只读)功能，可以给指定的开发�
 - 列级别
 
 **实现原理拓扑图**
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/querymap.jpg)
+
+![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/querymap.png)
 
 
 **安全**
