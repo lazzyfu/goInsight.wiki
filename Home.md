@@ -4,13 +4,18 @@
 https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.md
 
 ## 系统默认账号
-* 前台地址：http://sqlaudit.example.com
-* 后台地址：http://sqlaudit.example.com/admin
+* 假设域名为：opsql.example.com
+* 前台地址：http://opsql.example.com
+* 后台地址：http://opsql.example.com/admin
 * 系统自带的默认用户账号（密码在后台请自行更改即可）：
   - admin / 1234.com (后台管理账号)
 
 ## 修改配置
-部署完成后，修改配置文件：/data/web/opsql/config/config.py
+
+系统配置文件：
+
+/data/web/opsql/config/config.py
+
 
 该配置文件config.py存放了整个系统的初始化配置
 
@@ -18,6 +23,23 @@ https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.md
 
 请务必按照自己的需求修改即可，修改完成后，请务必重启uwsgi服务
 
+
+## 服务管理
+```bash
+# 启动redis服务
+systemctl start redis.service  
+
+# 启动supervisor服务
+chown -R nginx. /data/web
+supervisord -c /etc/supervisor/supervisord.conf 
+
+# 查看配置的服务是否均已启动
+# celery,daphne,uwsgi,celerybeat
+supervisorctl status 
+
+# 启动nginx服务
+systemctl restart nginx.service
+```
 
 ## 升级
 ```bash
