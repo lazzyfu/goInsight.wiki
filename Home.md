@@ -1,7 +1,7 @@
 ## 部署
 部署请参考：
 
-https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.txt
+https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.md
 
 ## 系统默认账号
 * 前台地址：http://sqlaudit.example.com
