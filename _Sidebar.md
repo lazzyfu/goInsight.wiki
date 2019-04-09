@@ -9,4 +9,3 @@
 - [配置gh-ost](ghost)
 - [配置小米SOAR](soar)
 - [SQL执行备份](sqlexecute)
-- [升级](upgrade)
