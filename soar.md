@@ -1,4 +1,4 @@
-### 小米SOAR配置
+## 小米SOAR配置
 
 本系统采用的是soar提到的『生产环境』和『测试环境』的结构
 
@@ -10,18 +10,16 @@
 
 由于soar会检测每个环境的数据库版本，因此，需要『测试环境』的数据库版本大于『生产环境』的版本
 
-1. 下载soar
-
-```shell
+**下载soar**
+```bash
 cd /usr/local/bin
 wget https://github.com/XiaoMi/soar/releases/download/0.9.0/soar.linux-amd64 -O soar
 chmod a+x soar
 
 ```
 
-2. 编辑配置文件
-
-vim settings.py
+**编辑配置文件**
+vim /data/web/opsql/config/config.py
 
 ```python
 # SOAR测试数据库
@@ -32,7 +30,7 @@ SOAR_CONFIG = {
     "testenv": {
         "SOAR_HOST": "127.0.0.1",
         "SOAR_PORT": 3306,
-        "SOAR_USER": "sqlaudit",
+        "SOAR_USER": "root",
         "SOAR_PASSWORD": "123.com"
     },
     "arguments": [
