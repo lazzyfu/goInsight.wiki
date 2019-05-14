@@ -41,8 +41,8 @@ https://github.com/github/gh-ost/blob/master/doc/questions.md
 
 如果出现修改前后行数不匹配，就退出cut-over操作
 
-mkdir /tmp/hook
 ```bash
+mkdir /tmp/hook
 vim gh-ost-on-rowcount-complete-hook
 ####################################
 #!/bin/bash
@@ -66,8 +66,12 @@ if [[ `cat /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.txt` -gt $GH_OST_COPIED
 fi
 ```
 
-# 赋予执行权限
+# 赋予权限
+
 chmod +x /tmp/hook/*
+
+**chown -R nginx. /tmp/hook/**
+
 
 例如：加非法的唯一索引的gh-ost执行输出：
 ```text
