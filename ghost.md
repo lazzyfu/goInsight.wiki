@@ -42,7 +42,7 @@ https://github.com/github/gh-ost/blob/master/doc/questions.md
 如果出现修改前后行数不匹配，就退出cut-over操作
 
 mkdir /tmp/hook
-
+```bash
 vim gh-ost-on-rowcount-complete-hook
 ####################################
 #!/bin/bash
@@ -53,7 +53,7 @@ echo "$GH_OST_ESTIMATED_ROWS" > /tmp/$GH_OST_DATABASE_NAME.$GH_OST_TABLE_NAME.tx
 
 vim gh-ost-on-row-copy-complete-hook
 ####################################
-```bash
+
 #!/bin/bash
 #!/bin/bash
 
