@@ -41,7 +41,6 @@ https://github.com/github/gh-ost/blob/master/doc/questions.md
 
 如果出现修改前后行数不匹配，就退出cut-over操作
 
-```bash
 mkdir /tmp/hook
 
 vim gh-ost-on-rowcount-complete-hook
