@@ -1,54 +1,31 @@
-## 部署
-部署请参考：
+## 截图预览
 
-https://github.com/lazzyfu/AuditSQL/blob/master/documents/install.md
+萝卜青菜各有所爱，看截图能看出是否初步满足自己的需求，避免后续部署浪费时间
 
-## 系统默认账号
-* 假设域名为：opsql.example.com
-* 前台地址：http://opsql.example.com
-* 后台地址：http://opsql.example.com/admin
-* 系统自带的默认用户账号（密码在后台请自行更改即可）：
-  - admin / 1234.com (后台管理账号)
+仅展示了部分截图，可能由于网络原因，加载过慢或无法加载，可以翻墙访问
 
-## 修改配置
+部署请参考：https://github.com/lazzyfu/YaSQL/wiki/Deploy
 
-系统配置文件：
+### 提交页面（展示DML，其他的一样）
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/commit.png)
 
-/data/web/opsql/config/config.py
+### 工单列表页面
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/list.png)
 
+### 工单详情页面
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/detail.png)
 
-该配置文件config.py存放了整个系统的初始化配置
+### 工单执行页面
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/execute.png)
 
-包括redis、mysql、soar、ldap等等，因此不需要再修改settings.py文件
+### 工单执行结果页面（包含回滚SQL）
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/execute_result.png)
 
-请务必按照自己的需求修改即可，修改完成后，请务必重启uwsgi服务
+### 工单执行详情
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/execute_detail.png)
 
-
-## 服务管理
-```bash
-# 启动redis服务
-systemctl start redis.service  
-
-# 启动supervisor服务
-chown -R nginx. /data/web
-supervisord -c /etc/supervisor/supervisord.conf 
-
-# 查看配置的服务是否均已启动
-# celery,daphne,uwsgi,celerybeat
-supervisorctl status 
-
-# 启动nginx服务
-systemctl restart nginx.service
-```
-
-## 升级
-```bash
-# 拉取代码并更新
-git pull
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py collectstatic
-
-# 重启服务
-最后需要重启uwsgi、nginx、celery服务
-```
+### 工单消息（仅列出企业微信，钉钉和邮件一样）
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/msg_commit.png)
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/msg_audit.png)
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/msg_execute.png)
+![](https://github.com/lazzyfu/YaSQL/blob/dev/example_pic/msg_finish.png)
