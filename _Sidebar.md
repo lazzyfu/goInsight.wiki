@@ -1,10 +1,10 @@
 - [YaSQL预览](Home)
 - YaSQL部署
-  - [介绍](desc)
-  - [初始化环境](Initial_environment)
-  - [克隆项目](Clone)
-  - [部署前端服务](Deploy_fe)
-  - [部署后端服务](Deploy_be)
+  - [介绍](介绍)
+  - [初始化环境](初始化环境)
+  - [克隆项目](克隆项目)
+  - [部署前端服务](部署前端服务)
+  - [部署后端服务](部署后端服务)
   - [集成goInception](集成goInception)
   - [集成gh-ost](集成gh-ost)
 - YaSQL用户管理
