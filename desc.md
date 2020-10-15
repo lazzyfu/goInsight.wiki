@@ -21,6 +21,3 @@
   该账户属于普通的测试用户，用于登录前台
 
 请在实际使用中，删除lisi用户并修改admin的密码
-
-## 初始化环境]
-[初始化环境](https://github.com/lazzyfu/YaSQL/wiki/Initial_environment)
