@@ -20,8 +20,8 @@ https://github.com/hanchuanchuan/goInception/tags
 ### 解压
 ```bash
 tar -zxf goInception-linux-amd64-v1.2.3.tar.gz
-mv goInception-linux-amd64-v1.2.3 /usr/local/goInception-v1.2.3
-cd /usr/local/goInception-v1.2.3
+mv goInception /usr/local/goInception
+cd /usr/local/goInception
 ```
 
 ### 编辑配置文件
@@ -281,7 +281,7 @@ user=root
 autorestart=true
 autostart=true
 directory=/data/www/yasql/yasql
-command=/usr/local/goInception-v1.2.3/goInception --config=/usr/local/goInception-v1.2.3/config/config.toml
+command=/usr/local/goInception/goInception --config=/usr/local/goInception/config/config.toml
 redirect_stderr=true
 stdout_logfile=/data/www/yasql/yasql/log/goinception.log
 ```
