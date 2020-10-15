@@ -6,7 +6,7 @@
   - [部署前端服务](Deploy_fe)
   - [部署后端服务](Deploy_be)
   - [集成goInception](goInception)
-  - [集成gh-ost](gh-ost)
+  - [集成gh-ost](集成gh-ost)
 - YaSQL用户管理
   - [集成LDAP](集成LDAP)
   - [用户管理](用户管理)
