@@ -8,6 +8,6 @@
   - [集成goInception](goInception)
   - [集成gh-ost](gh-ost)
 - YaSQL用户管理
-  - [集成LDAP](Ldap)
-  - [用户管理](users)
+  - [集成LDAP](集成LDAP)
+  - [用户管理](用户管理)
 - [升级](升级)
