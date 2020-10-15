@@ -4,8 +4,6 @@
 
 > 您也可以查看目录example_pic，图片都在这里面
 
-部署请参考：https://github.com/lazzyfu/YaSQL/wiki/Deploy
-
 ### 提交页面（展示DML，其他的一样）
 ![](https://github.com/lazzyfu/YaSQL/blob/master/example_pic/commit.png)
 
