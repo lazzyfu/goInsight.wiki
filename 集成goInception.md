@@ -283,7 +283,7 @@ autostart=true
 directory=/data/www/yasql/yasql
 command=/usr/local/goInception/goInception --config=/usr/local/goInception/config/config.toml
 redirect_stderr=true
-stdout_logfile=/data/www/yasql/yasql/log/goinception.log
+stdout_logfile=/data/www/yasql/yasql/logs/goinception.log
 ```
 
 ### 启动goInception服务
