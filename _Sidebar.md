@@ -10,3 +10,4 @@
 - YaSQL用户管理
   - [集成LDAP](Ldap)
   - [用户管理](users)
+- 升级
