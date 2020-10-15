@@ -19,8 +19,8 @@ https://github.com/hanchuanchuan/goInception/tags
 
 ### 解压
 ```bash
-tar -zxf goInception-linux-amd64-v1.2.3.tar.gz
-mv goInception /usr/local/goInception
+mkdir /usr/local/goInception
+tar -zxf goInception-linux-amd64-v1.2.3.tar.gz -C /usr/local/goInception
 cd /usr/local/goInception
 ```
 
