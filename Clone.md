@@ -12,7 +12,7 @@ git clone https://github.com/lazzyfu/YaSQL.git yasql
 ## 目录结构说明
 ```bash
 ➜ tree yaSQL -L 2
-yaSQL
+yaSQL                              # 根目录
 ├── LICENSE
 ├── README.md
 ├── example_pic
@@ -26,7 +26,7 @@ yaSQL
 │   ├── msg_commit.png
 │   ├── msg_execute.png
 │   └── msg_finish.png
-├── yasql                         # 后端代码目录
+├── yasql                          # 后端代码目录
 │   ├── __init__.py
 │   ├── __pycache__
 │   ├── apps
