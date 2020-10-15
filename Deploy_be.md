@@ -143,4 +143,5 @@ yasql-daphne                     RUNNING   pid 4984, uptime 0:00:11
 yasql-server                     RUNNING   pid 4985, uptime 0:00:11
 ```
 
-### 如何查看日志
+### 日志位置
+/data/www/yasql/yasql/logs
