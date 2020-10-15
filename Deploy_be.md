@@ -52,9 +52,11 @@ systemctl start redis.service
 ### 配置数据库连接
 vim /data/www/yasql/yasql/config.py
 
-请按照config.py文件里面的提示配置MySQL和Redis的地址和账号
+> 请按照config.py文件里面的提示配置MySQL和Redis的地址和账号
 
 ### 关闭DEBUG
+vim /data/www/yasql/yasql/config.py
+
 ```python
 # 关闭debug，本地开发时打开
 # 生产环境请务必改为：DEBUG_ENABLED = False
