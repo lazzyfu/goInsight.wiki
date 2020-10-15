@@ -126,15 +126,12 @@ stopasgroup=true
 priority=1000
 ```
 
-### 启动服务
+### 启动supervisor服务
 ```bash
 cd /data/www/yasql/yasql
-
-# 按照要求进行修改
-vim config.py
  
 # 创建日志目录
-mkdir /data/www/yasql/yasql/logs
+mkdir /data/www/yasql/yasql/{logs,static}
 
 # 启动supervisor进程
 /usr/local/bin/supervisord -c /etc/supervisord.conf
