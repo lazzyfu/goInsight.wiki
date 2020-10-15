@@ -3,6 +3,7 @@
 * [收集Django静态文件](#收集django静态文件)
 * [部署Redis服务](#部署redis服务)
 * [配置数据库连接](#配置数据库连接)
+* [关闭DEBUG](#关闭DEBUG)
 * [初始化库表结构](#初始化库表结构)
 * [初始化数据](#初始化数据)
 * [部署supervisor服务](#部署supervisor服务)
@@ -52,6 +53,13 @@ systemctl start redis.service
 vim /data/www/yasql/yasql/config.py
 
 请按照config.py文件里面的提示配置MySQL和Redis的地址和账号
+
+### 关闭DEBUG
+```python
+# 关闭debug，本地开发时打开
+# 生产环境请务必改为：DEBUG_ENABLED = False
+DEBUG_ENABLED = False
+```
 
 ### 初始化库表结构
 > 您已配置好了MySQL和Redis的地址和账号，并能够访问
