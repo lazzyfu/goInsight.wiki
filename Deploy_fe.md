@@ -45,7 +45,7 @@ server {
        proxy_pass http://127.0.0.1:8000;
     }
 
-    location /statics {
+    location /static {
        expires 30d;
        alias /data/www/yasql/yasql/static;
     }
