@@ -10,9 +10,9 @@
 
 那么您访问的地址为：
 
-前台地址：http://yasql.examplexx.net/
+* 前台地址：http://yasql.examplexx.net/
 
-后台地址：http://yasql.examplexx.net/admin
+* 后台地址：http://yasql.examplexx.net/admin
 
 ## 系统默认账号
 管理员账号：admin / 1234.com
