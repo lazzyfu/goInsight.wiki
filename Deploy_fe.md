@@ -1,16 +1,14 @@
-* [部署前端服务](#部署前端服务)
-  * [安装Nginx](#安装nginx)
-  * [编辑Nginx配置文件](#编辑nginx配置文件)
-  * [启动Nginx服务](#启动nginx服务)
-  * [访问前台页面](#访问前台页面)
+* [安装Nginx](#安装nginx)
+* [编辑Nginx配置文件](#编辑nginx配置文件)
+* [启动Nginx服务](#启动nginx服务)
+* [访问前台页面](#访问前台页面)
 
-## 部署前端服务
-
+### 最佳实践
 强烈推荐您使用HTTPS的方式访问
 
 HTTPS最佳实践：
 
-https（客户端） -> nginx（部署有ssl证书的nginx服务，一般为企业内部对外的代理服务）-> nginx（项目本机的nginx，下面将要部署的nginx）
+https（客户端） -> nginx（部署有ssl证书的nginx服务，一般为企业内部对外的代理nginx）-> nginx（文档中部署的nginx）
 
 ### 安装Nginx
 ```bash
