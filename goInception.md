@@ -10,6 +10,8 @@ goInception地址：
 
 https://github.com/hanchuanchuan/goInception/tags
 
+> goInception是一个非常棒的软件，本项目仅用到了goInception的语法审核功能
+
 ### 下载安装包
 下载最新的Releases版本即可
 
