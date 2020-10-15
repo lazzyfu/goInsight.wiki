@@ -30,3 +30,5 @@ GH_OST_ARGS = ['--allow-on-master',
 ```
 
 如果您想添加参数，请在此处以列表的形式追加，然后重启django服务即可
+
+`supervisorctl restart yasql-server`
