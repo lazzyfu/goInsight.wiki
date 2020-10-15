@@ -285,6 +285,16 @@ stdout_logfile=/data/www/yasql/yasql/log/goinception.log
 ```
 
 ### 启动goInception服务
+编辑config.py文件，配置goInception的地址和端口
+```python
+# GoInception
+INCEPTION = {
+    'host': '127.0.0.1',
+    'port': 4000
+}
+```
+
+启动goInception服务
 ```bash
 supervisorctl update
 supervisorctl start goInception
