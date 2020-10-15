@@ -6,5 +6,5 @@
   - [部署supervisor服务](Deploy_supervisor)
   - [启动服务](start_services)
   - [集成goInception](goInception)
-  - [集成gh-ost(gh-ost)
+  - [集成gh-ost](gh-ost)
 - [集成LDAP](Ldap)
