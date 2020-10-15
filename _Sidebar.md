@@ -1,5 +1,6 @@
 - [YaSQL截图预览](Home)
 - [YaSQL部署](Deploy)
+  - [介绍](desc)
   - [初始化环境](Initial_environment)
   - [克隆项目](Clone)
   - [部署前端服务](Deploy_fe)
