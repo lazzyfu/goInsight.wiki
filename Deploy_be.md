@@ -53,7 +53,7 @@ systemctl start redis.service
 ### 配置数据库连接
 vim /data/www/yasql/yasql/config.py
 
-请参考文件配置MySQL和Redis的地址和账号
+请按照config.py文件里面的提示配置MySQL和Redis的地址和账号
 
 ### 初始化库表结构
 > 您已配置好了MySQL和Redis的地址和账号，并能够访问
