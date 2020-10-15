@@ -136,3 +136,11 @@ mkdir /data/www/yasql/yasql/{logs,static}
 # 启动supervisor进程
 /usr/local/bin/supervisord -c /etc/supervisord.conf
 ```
+
+### 查看服务状态
+```bash
+[root@localhost ~]# supervisorctl status
+yasql-celery-dbtask              RUNNING   pid 4986, uptime 0:00:11
+yasql-daphne                     RUNNING   pid 4984, uptime 0:00:11
+yasql-server                     RUNNING   pid 4985, uptime 0:00:11
+```
