@@ -1,18 +1,24 @@
-# 配置用户
+* [设置会话过期时间](#设置会话过期时间)
+* [修改admin密码](#修改admin密码)
 
-系统默认支持自行创建账号、也支持LDAP认证登陆（具体ldap配置请参考`安装部署`文档）
+## 设置会话过期时间
+编辑文件：yasql/yasql/settings.py
+```python
+JWT_AUTH = {
+    # 设置token过期时间为12小时
+    'JWT_EXPIRATION_DELTA': datetime.timedelta(seconds=12 * 60 * 60),
+    'JWT_AUTH_HEADER_PREFIX': 'JWT',
+    'JWT_ALLOW_REFRESH': True,
+    'JWT_SECRET_KEY': None,
+    'JWT_GET_USER_SECRET_KEY': 'users.utils.jwt_get_user_secret',  # 为每个用户动态生成加密key
+    'JWT_REFRESH_EXPIRATION_DELTA': datetime.timedelta(days=1),
+}
+```
 
-LDAP认证登陆的用户信息会自动同步到用户表里
+修改：JWT_EXPIRATION_DELTA部分，然后重启服务(supervisorctl restart yasql-server)
 
-## 用户截图
+## 修改admin密码
+1. 登录后台http://xxx.xxx.xxx/admin
+2. 输入系统默认的账号密码：admin / 1234.com
+3. 依次选择：用户表 -> admin -> 密码 ，输入框填入明文密码，点击保存即可，系统会自动获取明文密码进行加密
 
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_config_1.png)
-
-![](https://github.com/lazzyfu/AuditSQL/blob/master/media/png/admin/user_config_2.png)
-
-
-**配置**
-
-1. 登陆后台：`http://sqlaudit.example.com/admin`，用户名：admin，密码：1234.com
-
-2. 依次选择：`用户管理` --> `用户` ，根据自己的需求进行修改或增加
