@@ -1,11 +1,11 @@
 * [部署goInception](#部署goinception)
-  * [下载安装包](#下载安装包)
-  * [解压](#解压)
-  * [编辑配置文件](#编辑配置文件)
-  * [配置到supervisor](#配置到supervisor)
-  * [启动goInception服务](#启动goinception服务)
+* [下载安装包](#下载安装包)
+* [解压](#解压)
+* [编辑配置文件](#编辑配置文件)
+* [配置到supervisor](#配置到supervisor)
+* [启动goInception服务](#启动goinception服务)
 
-## 部署goInception
+### goInception
 goInception地址：
 
 https://github.com/hanchuanchuan/goInception/tags
