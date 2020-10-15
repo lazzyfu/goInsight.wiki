@@ -144,3 +144,5 @@ yasql-celery-dbtask              RUNNING   pid 4986, uptime 0:00:11
 yasql-daphne                     RUNNING   pid 4984, uptime 0:00:11
 yasql-server                     RUNNING   pid 4985, uptime 0:00:11
 ```
+
+### 如何查看日志
