@@ -1,3 +1,4 @@
 - [YaSQL截图预览](Home)
 - [YaSQL部署](Deploy)
+  - [初始化环境](Initial_environment)
 - [集成LDAP](Ldap)
