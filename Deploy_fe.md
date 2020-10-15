@@ -39,6 +39,11 @@ server {
        proxy_pass http://127.0.0.1:8000;
     }
 
+    location /api/media {
+       expires 30d;
+       alias /data/www/yasql/yasql/media;
+    }
+
     location /admin {
        proxy_pass http://127.0.0.1:8000;
     }
