@@ -29,6 +29,8 @@ GH_OST_ARGS = ['--allow-on-master',
                '--hooks-path=/data/www/yasql/hook/']
 ```
 
-如果您想添加参数，请在此处以列表的形式追加，然后重启django服务即可
+如果您想添加参数，请在此处以列表的形式追加
+
+重启django服务
 
 `supervisorctl restart yasql-server`
