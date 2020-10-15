@@ -301,3 +301,6 @@ INCEPTION = {
 supervisorctl update
 supervisorctl start goInception
 ```
+
+### 重启django服务
+`supervisorctl restart yasql-server`
