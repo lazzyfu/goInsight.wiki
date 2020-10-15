@@ -5,7 +5,6 @@
 * 系统：CentOS Linux release 7.6
 * 配置：4核心/8GB内存
 
-
 ## 域名
 假设您部署的时候，Nginx配置的Server_name为：http://yasql.examplexx.net/
 
@@ -21,4 +20,5 @@
 
 请在实际使用中，删除lisi用户并修改admin的密码
 
-接下来请访问：[初始化环境](https://github.com/lazzyfu/YaSQL/wiki/Initial_environment)
+## 初始化环境]
+[初始化环境](https://github.com/lazzyfu/YaSQL/wiki/Initial_environment)
