@@ -4,8 +4,6 @@
   - [克隆项目](Clone)
   - [部署前端服务](Deploy_fe)
   - [部署后端服务](Deploy_be)
-  - [部署supervisor服务](Deploy_supervisor)
-  - [启动服务](start_services)
   - [集成goInception](goInception)
   - [集成gh-ost](gh-ost)
 - [集成LDAP](Ldap)
