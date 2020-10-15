@@ -1,16 +1,14 @@
-* [部署后端服务](#部署后端服务)
-  * [安装Django项目依赖包](#安装django项目依赖包)
-  * [安装UWSGI和GUNICORN服务](#安装uwsgi和gunicorn服务)
-  * [收集Django静态文件](#收集django静态文件)
-  * [部署Redis服务](#部署redis服务)
-  * [配置数据库连接](#配置数据库连接)
-  * [初始化库表结构](#初始化库表结构)
-  * [初始化数据](#初始化数据)
-  * [部署supervisor服务](#部署supervisor服务)
-  * [配置supervisor服务](#配置supervisor服务)
-  * [启动服务](#启动服务)
+* [安装Django项目依赖包](#安装django项目依赖包)
+* [安装UWSGI和GUNICORN服务](#安装uwsgi和gunicorn服务)
+* [收集Django静态文件](#收集django静态文件)
+* [部署Redis服务](#部署redis服务)
+* [配置数据库连接](#配置数据库连接)
+* [初始化库表结构](#初始化库表结构)
+* [初始化数据](#初始化数据)
+* [部署supervisor服务](#部署supervisor服务)
+* [配置supervisor服务](#配置supervisor服务)
+* [启动服务](#启动服务)
 
-## 部署后端服务
 ### 安装Django项目依赖包
 ```bash
 cd /data/www/yasql/yasql
