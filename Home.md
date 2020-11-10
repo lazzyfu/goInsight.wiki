@@ -13,7 +13,7 @@ LDAP结构层级如下：
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/ldap.png" alt="" align=center />
 
 
-### OpenLDAP配置
+#### OpenLDAP配置
 > yasql/config.py
 ```python
 # 启用LDAP
@@ -42,7 +42,7 @@ LDAP_SUPPORT = {
 }
 ```
 
-### Windows活动目录配置
+#### Windows活动目录配置
 > yasql/config.py
 
 > (uid=%(user)s) 需要改为 (sAMAccountName=%(user)s)
@@ -74,4 +74,4 @@ LDAP_SUPPORT = {
 }
 ```
 
-最后重启服务即可
+最后重启Django服务即可
