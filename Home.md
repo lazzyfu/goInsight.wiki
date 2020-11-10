@@ -74,4 +74,27 @@ LDAP_SUPPORT = {
 }
 ```
 
+### 如何查看ldap日志
+日志位置: yasql/logs/django.log
+
+```text
+'2020-11-10 14:08:39,143 [django_auth_ldap:370] [WARNING]- Caught LDAPError while authenticating zhangsan: INVALID_CREDENTIALS({'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': []})'
+'2020-11-10 14:08:39,174 [django.channels.server:141] [INFO]- HTTP POST /api/users/login 200 [0.05, 127.0.0.1:56508]'
+'2020-11-10 14:08:43,376 [django_auth_ldap:370] [WARNING]- Caught LDAPError while authenticating lisi: INVALID_CREDENTIALS({'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': []})'
+'2020-11-10 14:08:43,474 [django.channels.server:141] [INFO]- HTTP POST /api/users/login 200 [0.10, 127.0.0.1:56515]'
+'2020-11-10 14:08:45,067 [django_auth_ldap:370] [WARNING]- Caught LDAPError while authenticating lisi: INVALID_CREDENTIALS({'msgtype': 97, 'msgid': 1, 'result': 49, 'desc': 'Invalid credentials', 'ctrls': []})'
+'2020-11-10 14:08:45,159 [django.channels.server:141] [INFO]- HTTP POST /api/users/login 200 [0.10, 127.0.0.1:56520]'
+'2020-11-10 14:09:52,991 [django.utils.autoreload:597] [INFO]- Watching for file changes with StatReloader'
+'2020-11-10 14:09:53,287 [daphne.server:111] [INFO]- HTTP/2 support not enabled (install the http2 and tls Twisted extras)'
+'2020-11-10 14:09:53,287 [daphne.server:119] [INFO]- Configuring endpoint tcp:port=8000:interface=127.0.0.1'
+'2020-11-10 14:09:53,288 [daphne.server:153] [INFO]- Listening on TCP address 127.0.0.1:8000'
+'2020-11-10 14:09:53,368 [django.request:228] [WARNING]- Not Found: /'
+'2020-11-10 14:09:53,370 [django.channels.server:149] [WARNING]- HTTP GET / 404 [0.04, 127.0.0.1:56576]'
+'2020-11-10 14:10:04,595 [django_auth_ldap:655] [WARNING]- uid=lisi,ou=people,dc=fzf,dc=com does not have a value for the attribute description'
+'2020-11-10 14:10:04,595 [django_auth_ldap:655] [WARNING]- uid=lisi,ou=people,dc=fzf,dc=com does not have a value for the attribute email'
+'2020-11-10 14:10:04,595 [django_auth_ldap:655] [WARNING]- uid=lisi,ou=people,dc=fzf,dc=com does not have a value for the attribute phone'
+'2020-11-10 14:10:04,595 [django_auth_ldap:655] [WARNING]- uid=lisi,ou=people,dc=fzf,dc=com does not have a value for the attribute department'
+```
+
+
 最后重启Django服务即可
