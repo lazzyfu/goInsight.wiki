@@ -23,8 +23,12 @@
 
 ### SQL查询
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
-<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
-<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-2.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-3.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-4.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-5.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-6.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-7.png" alt="" align=center />
 
 ### 工单消息（仅列出企业微信，钉钉和邮件一样）
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/msg_commit.png" alt="" align=center />
