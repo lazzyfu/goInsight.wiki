@@ -21,6 +21,11 @@
 ### 工单执行详情
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/execute_detail.png" alt="" align=center />
 
+### SQL查询
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
+<img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/query-1.png" alt="" align=center />
+
 ### 工单消息（仅列出企业微信，钉钉和邮件一样）
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/msg_commit.png" alt="" align=center />
 <img src="https://github.com/lazzyfu/YaSQL/blob/master/example_pic/msg_audit.png" alt="" align=center />
