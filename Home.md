@@ -1,4 +1,2 @@
 # Table of Contents
-
-#### 介绍
-- [预览](.md)
+- [本地开发](https://github.com/lazzyfu/goInsight/wiki/build)
