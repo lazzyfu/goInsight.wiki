@@ -41,9 +41,12 @@
 ![ddl](https://github.com/lazzyfu/goInsight/assets/14190782/cc7ac504-8e7c-4f50-b8b3-9602c7f49dd1)
 ![orders](https://github.com/lazzyfu/goInsight/assets/14190782/bf92b284-4f5b-4e09-8966-89861a061c52)
 
-支持部分关键字高亮，起到提醒的作用！
+支持SQL内容部分关键字高亮，起到提醒的作用，如UPDTAE、UNIQUE等关键字。
 
 ![order_detail](https://github.com/lazzyfu/goInsight/assets/14190782/67e81c79-4874-4577-9029-d7d572ac8464)
+
+支持实时输出执行进度，如gh-ost，show processlist等。
+
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/29d99774-f8e4-45fd-98a9-7ab12abdc674)
 
 ## DML语句生成的回滚SQL
