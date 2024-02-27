@@ -8,7 +8,7 @@
 系统通过表`insight_das_allowed_operations`对用户输入的语句类型进行判断和拦截，内置65种语句类型。系统默认启用`SELECT/UNION/DESC/USE/Explain/SHOW`操作，如果您需要启用更多的支持，请更新表`insight_das_allowed_operations`对应记录的`is_enable=1`。
 
 ## 配置数据库实例
-建议配置数据库实例为备库，避免用户查询影响主库业务，参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
+建议配置数据库实例为备库，避免用户查询影响主库业务，配置方法请参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 
 ## 用户授权
 ### 给用户授权库级访问权限
