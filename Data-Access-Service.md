@@ -7,34 +7,9 @@
 
 系统通过表`insight_das_allowed_operations`对用户输入的语句类型进行判断和拦截，内置65种语句类型。系统默认启用`SELECT/UNION/DESC/USE/Explain/SHOW`操作，如果您需要启用更多的支持，请更新表`insight_das_allowed_operations`对应记录的`is_enable=1`。
 
-## 前置条件
-在配置目标数据库之前，请确保您在`config.yaml`配置文件中正确设置了数据库的访问账号，且当前goinsight应用能通过该账户访问目标数据库。
-
-```
-remotedb:
-  username: "xxx"
-  password: "xxx"  
-```
-
 ## 配置数据库实例
-> 建议配置数据库实例为备库，避免用户查询影响主库业务
+建议配置数据库实例为备库，避免用户查询影响主库业务，参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 
-### 新增数据库实例
-以管理员身份登录系统，选择：`Admin` -> `系统配置` -> `数据库实例配置`，点击新增，如下图：
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/01b019d2-2007-4ca0-9e77-f40812f0c414)
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/f1aaf5df-2002-42e5-ad93-43d070431b35)
-
-
-### 等待库元数据同步完成
-请先等待新增加DB实例的元数据同步完成，定时任务在`config.yaml`里面配置，最短可配置1分钟级别。同步的库元信息会存储在表`insight_db_schemas`里面，这里只存储库名。
-
-默认每5分钟同步一次。
-```
-crontab:
-  sync_db_metas: "*/5 * * * *" # 每5分钟同步一次远程数据库库表元数据到本地数据库
-```
 ## 用户授权
 ### 给用户授权库级访问权限
 > 前提是元数据已经同步完成
