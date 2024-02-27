@@ -10,6 +10,9 @@
 3. MySQL DML支持自动生成回滚SQL；DDL表结构变更自动使用gh-ost执行。
 4. TiDB DML不支持生成回滚SQL；TiDB原生支持Online DDL。
 
+## 配置数据库实例
+需配置数据库实例为主节点（可写节点），配置方法请参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
+
 ## 提交工单
 
 ### 提交DDL工单
