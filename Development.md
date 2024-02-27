@@ -1,7 +1,7 @@
 > [!NOTE]
 > 您需要具备一定的golang开发基础，熟悉gin框架，有vue使用基础，有一定的前端开发能力。
 
-## 一、准备
+## 准备
 * 开发工具
   * vscode
 * 开发语言
@@ -11,7 +11,7 @@
   * Gin
   * Ant-design-vue 1.7.8
 
-## 二、项目介绍
+## 项目介绍
 ### 克隆项目
 ```shell
 git cone https://github.com/lazzyfu/goInsight.git goinsight
@@ -44,7 +44,7 @@ touch dist/index.html  # 空文件即可
 go run main.go -config config.yaml  # 启动
 ```
 
-## 三、打包
+## 打包
 ### 打包前端代码
 将前端代码打包到后端代码目录goinsight/dist
 
