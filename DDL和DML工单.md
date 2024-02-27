@@ -42,12 +42,17 @@
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/de912765-e9a3-438d-a717-22d9349565ae)
 
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/f88a9d37-469d-4ca3-901f-6f00a1b208bc)
-
-
 ### 执行DML工单
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/78951f22-390b-489c-a33e-097f1fc4210b)
+
+## 执行结果
+
+### 执行DDL工单
+
+![image](https://github.com/lazzyfu/goInsight/assets/14190782/f88a9d37-469d-4ca3-901f-6f00a1b208bc)
+
+### 执行DML工单
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/524e3c3a-0fd1-45f4-8962-9d2a10029a04)
 
