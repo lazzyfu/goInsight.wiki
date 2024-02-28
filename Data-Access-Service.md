@@ -3,7 +3,7 @@
 > 注意变更操作请使用`DDL/DML`工单
 
 ## 介绍
-数据库访问服务（简称DAS），基于TiDB AST实现，支持MySQL/TiDB/Clickhouse数据库访问。为研发、运营、产品等人员提供统一的数据查询能力和管理能力。
+数据库访问服务（简称DAS），基于TiDB AST实现，支持MySQL/TiDB/Clickhouse数据库访问。为研发、运营、产品等人员提供统一的数据查询和管理能力。
 
 该功能仅支持数据查询，系统通过表`insight_das_allowed_operations`对用户输入的语句类型进行判断和拦截，内置65种语句类型。系统默认启用`SELECT/UNION/DESC/USE/Explain/SHOW`操作，如果您需要启用更多的支持，请更新表`insight_das_allowed_operations`对应记录的`is_enable=1`。
 
