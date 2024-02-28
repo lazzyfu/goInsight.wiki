@@ -68,3 +68,11 @@ supervisorctl update goInsight
 [root@e77118f964cd goinsight]# supervisorctl status
 goinsight                        RUNNING   pid 126, uptime 0:03:47
 ```
+
+## 访问
+现在您可以访问goInsight的Web地址：http://ip:port/，请确保防火墙放通了您启动服务时指定的port端口。
+
+请输入系统默认的管理员账号密码，管理员默认未开启双因素身份认证，登录后请及时修改密码。
+
+* 默认管理员账号：admin
+* 默认管理员密码：1234.Com!
