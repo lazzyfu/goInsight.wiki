@@ -8,7 +8,7 @@
 该功能仅支持数据查询，系统通过表`insight_das_allowed_operations`对用户输入的语句类型进行判断和拦截，内置65种语句类型。系统默认启用`SELECT/UNION/DESC/USE/Explain/SHOW`操作，如果您需要启用更多的支持，请更新表`insight_das_allowed_operations`对应记录的`is_enable=1`。
 
 ## 功能
-* 支持库表级查询权限，语法提示、查看表结果、主题等功能
+* 支持库表级查询权限，语法提示、查看表结果、主题、自动生成数据字典等功能
 * 扩展的语法支持，除SELCET语句外，支持CTE、Explain analyze等语法
 * 支持Hint提示，可以方便分析执行计划或者改变SQL执行行为
 * 支持传递session变量，比如group_concat_max_len、sql_mode等
