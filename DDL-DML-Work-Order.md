@@ -47,10 +47,14 @@
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/05fbcf38-074c-432b-802b-46ce540cfaa5)
 
 ## 生成执行任务
+> [!WARNING]
+> 执行前会检查工单执行人是否有执行权限
 
 `审批通过`后，状态为`已批准`，由`工单执行人`点击`执行工单`，系统会自动拆分SQL，为每条SQL生成一个执行任务，然后跳转到任务执行页面。
 
 ## 执行任务
+> [!WARNING]
+> 执行前会检查工单执行人是否有执行权限
 
 ### 执行DDL工单
 
@@ -62,11 +66,11 @@
 
 ## 执行结果
 
-### 执行DDL工单
+### DDL工单
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/f88a9d37-469d-4ca3-901f-6f00a1b208bc)
 
-### 执行DML工单
+### DML工单
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/524e3c3a-0fd1-45f4-8962-9d2a10029a04)
 
