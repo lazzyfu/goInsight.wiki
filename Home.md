@@ -1,11 +1,11 @@
 ## 目录导航
 - [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
-- [部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
-- [配置数据库](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
+- [快速部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
+- [配置审核/查询数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 - [使用工单](#)
-  - [DDL/DML工单](https://github.com/lazzyfu/goInsight/wiki/DDL-DML-Work-Order)
-  - [数据导出工单](https://github.com/lazzyfu/goInsight/wiki/Export-Work-Order)
+  - [使用DDL/DML工单](https://github.com/lazzyfu/goInsight/wiki/DDL-DML-Work-Order)
+  - [使用数据导出工单](https://github.com/lazzyfu/goInsight/wiki/Export-Work-Order)
 - [数据查询](https://github.com/lazzyfu/goInsight/wiki/Data-Access-Service)
 - [二次开发](https://github.com/lazzyfu/goInsight/wiki/Development)
 
