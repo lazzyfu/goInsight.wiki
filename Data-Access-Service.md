@@ -1,4 +1,4 @@
-# 数据访问服务
+# 数据查询
 > [!WARNING]
 > 注意变更操作请使用`DDL/DML`工单
 
@@ -92,7 +92,7 @@ SELECT /*+ max_execution_time(600000)*/ * FROM `django_admin_log` LIMIT 100 /* 7
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/24f8065d-6763-4864-99ce-1036a633c27b)
 
 ## 配置数据库实例
-建议配置数据库实例为备库，避免用户查询影响主库业务，配置方法请参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
+需配置数据库实例为主节点（可写节点），请确保完成了[配置审核/查询数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 
 ## 用户授权
 ### 给用户授权库级访问权限
