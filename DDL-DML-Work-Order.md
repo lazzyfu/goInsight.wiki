@@ -16,7 +16,7 @@
 4. TiDB DML不支持生成回滚SQL，TiDB原生支持Online DDL
 
 ## 配置数据库实例
-需配置数据库实例为主节点（可写节点），配置方法请参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
+需配置数据库实例为主节点（可写节点），请确保完成了[[配置审核/查询数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 
 ## 提交工单
 > [!IMPORTANT]
