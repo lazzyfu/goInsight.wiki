@@ -49,6 +49,17 @@ flush privileges;
 * `工单`用途的实例为用户提交`DDL/DML工单`使用
 * `查询`用途的实例为用户提供`数据查询`使用。
 
+配置工单用途实例，如下图：
+
+> 实例级别审核参数，优先级大于系统级别
+
+![image](https://github.com/lazzyfu/goInsight/assets/14190782/51646469-cf1d-4d5a-b486-24bfe63b5a78)
+
+配置查询用途实例，如下图：
+
+![image](https://github.com/lazzyfu/goInsight/assets/14190782/13fbdc8a-916c-4dd4-a794-5ff6e5b0a461)
+
+
 ## 三、元数据同步
 > [!TIP]
 > 如果在定时任务执行后，前端工单页面仍然获取不到数据，请检查系统日志是否出现错误和`insight_db_schemas`是否有数据。
