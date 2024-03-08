@@ -1,6 +1,5 @@
 ## 目录导航
 - [系统拓扑](#系统拓扑)
-- [支持数据库](#支持数据库)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
 - [部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
 - [配置数据库](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
