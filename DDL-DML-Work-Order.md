@@ -1,19 +1,26 @@
-# DDL/DML工单
-## 介绍
-当用户需要变更数据库表结构、数据时，用户可提交`DDL工单`或`DML工单`。
-* `DDL工单`用于表结构变更操作
-* `DML工单`用于数据变更操作。
+# 使用DDL/DML工单
+> [!NOTE]
+> DDL/DML工单拆开提交的原因主要是考虑安全性，避免一些潜在的误操作/审批等问题
 
-## 限制
-1. 支持MySQL、TiDB、类MySQL数据库，如云RDS、Aurora等，MySQL版本要求大于5.6，TiDB版本要求大于4.0。
-2. 单个工单最大支持提交2048条SQL语句。
-3. MySQL DML支持自动生成回滚SQL；DDL表结构变更自动使用gh-ost执行。
-4. TiDB DML不支持生成回滚SQL；TiDB原生支持Online DDL。
+## 适用场景
+当研发、测试等人员需要变更数据库表结构、数据时，可提交`DDL工单`或`DML工单`，适用于例行上线、数据修复等场景。
+* `DDL工单`用于表结构变更操作
+* `DML工单`用于数据变更操作
+
+## 了解限制
+如果您的主力数据库是MySQL/TiDB，那么当前的DDL/DML工单系统是可以满足您日常需求的。
+
+1. 支持MySQL、TiDB、MySQL分支或魔改数据库，社区版TiDB、MySQL、Percona Server MySQL、AWS Aurora，华为云/阿里云RDS等，建议版本大于5.6，TiDB版本要求大于4.0
+2. 单个工单最大支持提交2048条SQL语句，避免一个工单提交太多SQL语句，影响体验
+3. MySQL DML支持自动生成回滚SQL（基于解析Binlog实现），DDL表结构变更自动使用gh-ost执行
+4. TiDB DML不支持生成回滚SQL，TiDB原生支持Online DDL
 
 ## 配置数据库实例
 需配置数据库实例为主节点（可写节点），配置方法请参考：[数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
 
 ## 提交工单
+> [!IMPORTANT]
+> 这里审核人必须大于等于2人，避免申请人只选择自己作为审核人
 
 ### 提交DDL工单
 
