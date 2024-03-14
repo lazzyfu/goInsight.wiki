@@ -1,13 +1,11 @@
 ## It's Free！
-文档有些粗糙，但是大致讲明白了功能和使用方法，更多细节需要您自己探索。也欢迎大家多提建议和意见，您也可以根据自己需求进行二次开发。
-
-### 命名
 开发者实在是想不出好听的名字了哇。
 
 ### 开发框架
-* 前端：使用vue开发语言，集成vue ant design框架，前端能力有限
+* 前端：使用vue开发语言，集成vue ant design框架
 * 后端：使用golang开发语言，集成gin框架
 * 语法解析器：tidb parser
+
 ## 目录导航
 - [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
