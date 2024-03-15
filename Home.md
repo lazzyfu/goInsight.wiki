@@ -1,11 +1,4 @@
-## It's Free！
-开发者实在是想不出好听的名字了哇。
-
-### 开发框架
-* 前端：使用vue开发语言，集成vue ant design框架
-* 后端：使用golang开发语言，集成gin框架
-* 语法解析器：tidb parser
-
+# It's Free！
 ## 目录导航
 - [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
@@ -22,3 +15,8 @@
 
 ## 系统拓扑
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/d11f8f65-7799-43bb-adce-80e075136c8f)
+
+## 开发框架
+* 前端：使用vue开发语言，集成vue ant design框架
+* 后端：使用golang开发语言，集成gin框架
+* 语法解析器：tidb parser
