@@ -1,4 +1,3 @@
-# It's Free！
 ## 目录导航
 - [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
