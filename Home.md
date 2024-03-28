@@ -7,7 +7,7 @@
   - [审核规则](https://github.com/lazzyfu/goInsight/wiki/Syntax-Inspect-Rules)
   - [审核最佳实践](https://github.com/lazzyfu/goInsight/wiki/Syntax-Inspect-Practice)
 - [使用工单](#)
-  - [MySQL-8.0-Online-DDL](https://github.com/lazzyfu/goInsight/wiki/MySQL-8.0-Online-DDL)
+  - [MySQL-Online-DDL](https://github.com/lazzyfu/goInsight/wiki/MySQL-8.0-Online-DDL)
   - [使用DDL/DML工单](https://github.com/lazzyfu/goInsight/wiki/DDL-DML-Work-Order)
   - [使用数据导出工单](https://github.com/lazzyfu/goInsight/wiki/Export-Work-Order)
 - [数据查询](https://github.com/lazzyfu/goInsight/wiki/Data-Access-Service)
