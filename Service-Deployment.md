@@ -66,7 +66,15 @@ supervisorctl update goInsight
 goinsight                        RUNNING   pid 126, uptime 0:03:47
 ```
 
-## 五、访问WEB
+## 五、安装gh-ost
+> GitHub's Online Schema-migration Tool for MySQL
+
+[gh-ost](https://github.com/github/gh-ost)提供在线改表能力，请直接下载RPM包安装即可。
+
+安装完成后，记得修改`config.yaml`配置里面gh-ost的路径。
+
+
+## 六、访问WEB
 > 请确保防火墙放通了您启动服务时指定的port端口
 
 现在您可以访问goInsight的Web地址：http://ip:port/
@@ -76,7 +84,7 @@ goinsight                        RUNNING   pid 126, uptime 0:03:47
 * 默认管理员账号：admin
 * 默认管理员密码：1234.Com!
 
-## 六、安全考虑
+## 七、安全考虑
 
 您在生产使用时，建议在服务前加一层Nginx+SSL转发，即https转发到http，避免直接暴露为http。
 
