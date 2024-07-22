@@ -2,7 +2,7 @@
 - [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
 - [快速部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
-- [编辑配置文件](https://github.com/lazzyfu/goInsight/wiki/Config)
+- [如何配置config.yaml](https://github.com/lazzyfu/goInsight/wiki/Config)
 - [配置审核/查询数据库实例](https://github.com/lazzyfu/goInsight/wiki/DB-Config)
   - [审核参数](https://github.com/lazzyfu/goInsight/wiki/Syntax-Inspect-Parameters)
   - [审核规则](https://github.com/lazzyfu/goInsight/wiki/Syntax-Inspect-Rules)
