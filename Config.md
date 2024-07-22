@@ -1,8 +1,8 @@
 ## 配置config.yaml
 ### 生成配置文件
-我们解压安装包`goinsight-linux-amd64-v1.3.4.tar.gz`后会看见一个`config.yaml.template`文件，该文件为模版配置文件，不要直接使用。
+解压安装包 goinsight-linux-amd64-v1.3.4.tar.gz 后，您会看到一个 config.yaml.template 文件。该文件是模版配置文件，请勿直接使用。
 
-重命名模版文件：
+将模版文件重命名为：
 
 ```bash
 cp config.yaml.template config.yaml
@@ -10,13 +10,13 @@ cp config.yaml.template config.yaml
 
 ### 配置文件描述
 
-释义直接写到里面，您按照注释配置即可。
+下面是配置文件的说明，请根据注释进行配置：
 
 ```yaml
 # goinsight应用配置
 ## 应用配置
 app:
-  title: "MyInsight" # 网站Title，您可以随意更改
+  title: "MyInsight" # 网站Title，可以随意更改
   listen_address: "localhost:8083" # 应用监听地址
   environment: "prod" # 环境设置，可选值为dev/prod
   secret_key: "m3cfrcrlbikc16h+u8c4!gru$h8@4k)@m^p4$f=pwqi1o$r_c^" # 应用密钥，建议更改
@@ -78,7 +78,8 @@ das:
     ] # 允许访问的UA
 
 # GitHub's Online Schema-migration Tool for MySQL
-# https://github.com/github/gh-ost
+# 详情请参考：https://github.com/github/gh-ost
+# MySQL改表会自动使用该工具
 ghost:
   path: "/usr/local/bin/gh-ost" # Gh-ost工具路径
   args: # Gh-ost工具参数列表
@@ -95,9 +96,10 @@ ghost:
     ]
 
 # 消息通知配置，用于工单消息推送
-## 企业微信、钉钉、邮件可以同时开启，也可以至少开启一个。例如您开启了企业微信和邮件，那么同一条消息，您企业微信和邮件会同时收到提醒
+## 企业微信、钉钉、邮件可以同时开启，也可以至少开启一个。
+## 例如，您开启了企业微信和邮件，那么同一条消息将同时通过企业微信和邮件发送提醒
 notify:
-  notice_url: "http://localhost:8083" # 消息中的域名，可以点击跳转到具体的页面
+  notice_url: "http://localhost:8083" # 消息中的域名，点击后可跳转到具体页面，如工单详情页面
   wechat:           # 企业微信
     enable: true
     webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=1234"
@@ -121,9 +123,9 @@ notify:
 ```
 
 ## 检查goinsight应用是否自动建表
-您现在可以访问下面数据库，检查goinsight应用是否自动建表，生成的表是goinsight应用本身使用。
+您可以访问下面的数据库，检查 GoInsight 应用是否自动创建了表。生成的表是 GoInsight 应用使用的。
 
-如没有生成，请检查log日志或确认下面的账号是否能访问数据库。
+如果没有生成，请检查日志或确认配置的数据库账号是否可以访问数据库。
 
 ```bash
 ## MySQL数据库配置，用于存储goinsight应用数据
@@ -140,5 +142,3 @@ database:
 生成的表如下图：
 
 ![image](https://github.com/user-attachments/assets/379d5ca0-3c0f-4b5a-bdb2-88aeb4cd7ec0)
-
-## 
