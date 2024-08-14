@@ -1,20 +1,3 @@
-## 用户管理界面
-功能：新建用户/编辑/删除/搜索用户
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/b282f4e2-bb9c-4eb3-8773-91fd06565c93)
-
-## 角色管理界面
-功能：管理用户角色
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/df2fd766-3304-4df8-93ff-10b7c6fe6e91)
-
-## 组织管理界面
-功能：组织管理，支持自定义任意层级的组织，支持用户绑定到组织。
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/b475cf12-a5b0-4d1f-a5a5-e58bf91b8306)
-
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/77c7c51b-d27d-4904-8e7c-9a43a4f74302)
-
 ## 用户登录
 功能：用户登录、绑定2FA认证
 
@@ -28,10 +11,25 @@
 
 ![user](https://github.com/lazzyfu/goInsight/assets/14190782/fcf3d4e0-b34e-4a99-9bc4-b85dabb15f26)
 
-## 数据查询
-功能：提供给研发、测试等人员数据库表数据查询权限
+## 用户管理界面
+功能：新建用户/编辑/删除/搜索用户
 
-![das](https://github.com/lazzyfu/goInsight/assets/14190782/6434947a-afe6-4187-acff-1e34f84f1351)
+![image](https://github.com/user-attachments/assets/ee4e5bf5-6144-47f4-b3ef-e1316dac3c7e)
+
+## 角色管理界面
+功能：管理用户角色
+
+![image](https://github.com/user-attachments/assets/e17059e3-d4d1-47af-84de-0db0316bd553)
+
+## 组织管理界面
+功能：组织管理，支持自定义任意层级的组织，支持用户绑定到组织。
+
+![image](https://github.com/user-attachments/assets/05bb7515-0ae9-4fb2-9b99-24de1eb4816e)
+
+## 数据查询
+功能：提供给研发、测试等人员数据库表数据查询权限，功能丰富
+
+![image](https://github.com/user-attachments/assets/15e796fe-fdfc-4a9b-b234-692865de3292)
 
 ## 工单
 功能：提交DML/DDL工单、审批、复核、执行工单等
@@ -58,7 +56,7 @@
 ## 使用Hook
 功能：支持快速将工单hook到其他环境，避免重复提交工单
 
-![image](https://github.com/lazzyfu/goInsight/assets/14190782/7088a26a-5283-418a-8e47-a9e3584d8213)
+![image](https://github.com/user-attachments/assets/8243d27f-c2a0-46af-8203-e5aac16d9c1f)
 
 ## 消息
 功能：推送工单消息
