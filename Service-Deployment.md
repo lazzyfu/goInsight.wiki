@@ -94,7 +94,7 @@ stdout_logfile=/usr/local/goinsight/logs/goinsight.log
 supervisorctl update goinsight
 ```
 
-### 3.查看服务状态
+### 3、查看服务状态
 ```shell
 [root@e77118f964cd goinsight]# supervisorctl status
 goinsight                        RUNNING   pid 126, uptime 0:03:47
