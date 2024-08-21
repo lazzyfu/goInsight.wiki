@@ -9,7 +9,7 @@
 - [消息提醒](#消息提醒)
 
 ## 用户登录
-功能：用户登录、绑定2FA认证
+功能：用户登录、管理员可设置用户2FA认证
 
 <img width="621" alt="image" src="https://github.com/lazzyfu/goInsight/assets/14190782/99cab247-29ba-4064-9c77-f621d92af940">
 
