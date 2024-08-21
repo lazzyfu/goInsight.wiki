@@ -1,3 +1,13 @@
+- [用户登录](#用户登录)
+- [用户管理](#用户管理)
+- [角色管理](#角色管理)
+- [组织管理](#组织管理)
+- [数据查询](#数据查询)
+- [工单流](#工单流)
+- [回滚SQL](#回滚sql)
+- [使用Hook](#使用hook)
+- [消息提醒](#消息提醒)
+
 ## 用户登录
 功能：用户登录、绑定2FA认证
 
@@ -11,17 +21,17 @@
 
 ![user](https://github.com/lazzyfu/goInsight/assets/14190782/fcf3d4e0-b34e-4a99-9bc4-b85dabb15f26)
 
-## 用户管理界面
+## 用户管理
 功能：新建用户/编辑/删除/搜索用户
 
 ![image](https://github.com/user-attachments/assets/ee4e5bf5-6144-47f4-b3ef-e1316dac3c7e)
 
-## 角色管理界面
+## 角色管理
 功能：管理用户角色
 
 ![image](https://github.com/user-attachments/assets/e17059e3-d4d1-47af-84de-0db0316bd553)
 
-## 组织管理界面
+## 组织管理
 功能：组织管理，支持自定义任意层级的组织，支持用户绑定到组织。
 
 ![image](https://github.com/user-attachments/assets/05bb7515-0ae9-4fb2-9b99-24de1eb4816e)
@@ -31,7 +41,7 @@
 
 ![image](https://github.com/user-attachments/assets/15e796fe-fdfc-4a9b-b234-692865de3292)
 
-## 工单
+## 工单流
 功能：提交DML/DDL工单、审批、复核、执行工单等
 
 ![dml](https://github.com/lazzyfu/goInsight/assets/14190782/18c45de5-032b-4d3d-83d8-8618e3d84a89)
@@ -48,17 +58,17 @@
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/29d99774-f8e4-45fd-98a9-7ab12abdc674)
 
-## DML语句生成的回滚SQL
-功能：目前仅支持对MySQL DML语句生成回滚SQL，通过解析binlog原理实现。
+## 回滚SQL
+功能：目前仅支持对MySQL DML语句生成回滚SQL，原理是通过解析binlog实现。
 
 ![image](https://github.com/lazzyfu/goInsight/assets/14190782/77bdd76e-2897-4301-81e1-4986f5543037)
 
 ## 使用Hook
-功能：支持快速将工单hook到其他环境，避免重复提交工单
+功能：支持快速将工单钩到其他环境，避免重复提交工单
 
 ![image](https://github.com/user-attachments/assets/8243d27f-c2a0-46af-8203-e5aac16d9c1f)
 
-## 消息
+## 消息提醒
 功能：推送工单消息
 
 ![msg_commit](https://github.com/lazzyfu/goInsight/assets/14190782/c15f5518-6f15-4620-9d32-d06a74df7a82)
