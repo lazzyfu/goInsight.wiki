@@ -1,5 +1,4 @@
 ## 目录导航
-- [系统拓扑](#系统拓扑)
 - [功能预览](https://github.com/lazzyfu/goInsight/wiki/Feature-Preview)
 - [快速部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
 - [如何配置config.yaml](https://github.com/lazzyfu/goInsight/wiki/Config)
