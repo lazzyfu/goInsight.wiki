@@ -16,7 +16,7 @@
 - [七、升级方法](#七升级方法)
 
 > [!TIP]
-> 下面使用Supervisor方式管理服务启动，系统版本Centos7
+> 下面使用Supervisor管理服务启动，系统版本Centos7
 
 ## 一、部署goinsight
 ### 1、创建www用户
