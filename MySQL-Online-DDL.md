@@ -1,3 +1,9 @@
+# 目录
+- [Online DDL](#online-ddl)
+- [如何利用ALGORITHM=INSTANT特性？](#如何利用algorithminstant特性)
+- [我应该怎样使用该特性？](#我应该怎样使用该特性)
+
+# 内容
 ## Online DDL
 goinsight为了**避免MySQL改表DDL导致服务不可用**，会自动使用`gh-ost`工具封装DDL语句进行执行。
 
