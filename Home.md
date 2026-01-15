@@ -1,7 +1,8 @@
-- [部署和升级](https://github.com/lazzyfu/goInsight/wiki/Service-Deployment)
-- [MySQL-Online-DDL](https://github.com/lazzyfu/goInsight/wiki/MySQL-Online-DDL)
-- [使用DDL工单](https://github.com/lazzyfu/goInsight/wiki/DDL-DML-Work-Order)
-- [使用DML工单](https://github.com/lazzyfu/goInsight/wiki/DML-Work-Order)
-- [使用数据导出工单](https://github.com/lazzyfu/goInsight/wiki/Export-Work-Order)
-- [数据查询](https://github.com/lazzyfu/goInsight/wiki/Data-Access-Service)
-- [二次开发](https://github.com/lazzyfu/goInsight/wiki/Development)
+# goInsight Wiki
+
+本 Wiki 当前仅保留以下页面（用于快速预览与关键功能说明）：
+
+- [界面预览](Screenshots)
+- [MySQL Online DDL](MySQL-Online-DDL)
+
+如果需要更完整的部署/配置/开发说明，建议以主仓库 README 与 `config.yaml` 示例为准。

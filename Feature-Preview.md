@@ -1,8 +1,0 @@
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/login.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/admin.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/das.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/order.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/orderList.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/orderDetail.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/orderTask.png)
-![](https://github.com/lazzyfu/goInsight/blob/master/assets/orderTask1.png)
